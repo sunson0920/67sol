@@ -120,12 +120,10 @@
     { src: "assets/gallery/02_times_square_67.jpg?v=4", cls: "g-wide", en: "New Year's Eve 2026 → 2027 · Global 67 Fireworks", zh: "2026 → 2027 跨年之夜 · 全球 67 金色烟花" },
     { src: "assets/gallery/03_split_flap_2627.jpg?v=4", cls: "g-wide", en: "6 → 7 Mechanical Split-Flap Year Flip", zh: "6 → 7 机械翻页跨年时钟" },
     { src: "assets/gallery/04_hand_gesture_gold.jpg?v=4", cls: "g-wide", en: "The Iconic 6-7 Gesture · Champagne Gold Confetti", zh: "标志性 6-7 手势 · 香槟金彩纸" },
-    { src: "assets/banner.png?v=4", cls: "g-ban", en: "The Official 67 Coin · Global Collage Banner", zh: "官方 67 币 · 全球社区拼贴横幅" },
     { src: "assets/gallery/05_ethereum_crystal.jpg?v=4", cls: "g-wide", en: "Ethereum Crystal Prisms × $67 Gold Medallion", zh: "以太坊水晶棱镜 × $67 金币" },
     { src: "assets/gallery/06_champagne_toast.jpg?v=4", cls: "g-wide", en: "2027 Dawn Champagne Toast", zh: "2027 晨曦香槟举杯" },
     { src: "assets/gallery/07_gold_collector_card.jpg?v=4", cls: "g-wide", en: "67 Collector Pass · 2026 · 2027", zh: "67 典藏金卡 · 2026 · 2027" },
     { src: "assets/gallery/08_firework_skyline.jpg?v=4", cls: "g-wide", en: "Sapphire Sky & Gold Fireworks Over 2027 Skyline", zh: "蓝宝石夜空与 2027 城市金色烟花" },
-    { src: "assets/coin.png?v=4", cls: "g-sq", en: "The Official 67 Coin Emblem", zh: "官方 67 币徽标" }
   ];
 
   function fill(tpl) { return (tpl || "#").replace("{ca}", encodeURIComponent(CA)); }
@@ -299,8 +297,8 @@
   function buildGallery() {
     var top = $("#marqueeTop"), bot = $("#marqueeBottom");
     if (!top || !bot) return;
-    var topItems = [0, 1, 2, 3, 4];
-    var botItems = [5, 6, 7, 8, 9];
+    var topItems = [0, 1, 2, 3];
+    var botItems = [4, 5, 6, 7];
     function renderRow(el, indices) {
       var doubled = indices.concat(indices);
       el.innerHTML = "";
