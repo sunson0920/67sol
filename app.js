@@ -4,8 +4,8 @@
   var CA = (CFG.ca || "0xcomingsoon").trim();
   var PLACEHOLDER = !CA || CA.toLowerCase() === "0xcomingsoon";
   var CHAINS = CFG.chains || {};
-  var chain = CHAINS[CFG.defaultChain] ? CFG.defaultChain : "SOL";
-  try { var saved = localStorage.getItem("67_chain"); if (saved && CHAINS[saved]) chain = saved; } catch (e) {}
+  var chain = CHAINS[CFG.defaultChain] ? CFG.defaultChain : "ETH";
+  try { var saved = localStorage.getItem("67_chain_eth"); if (saved && CHAINS[saved]) chain = saved; } catch (e) {}
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -22,7 +22,7 @@
       story_title: "The meme came first.", story_lead: "The movement came first. The token is how people choose to participate on-chain.",
       s1_t: "A gesture everyone knows", s1_p: "The Official 67 Coin ($67) is the tokenized form of the global 67 phenomenon: a meme, a gesture, and a signal. The 6 7 hand gesture and emote shows up everywhere, from schools and gaming communities to professional sports and mainstream social media.",
       s2_t: "Word of the Year", s2_p: "“67” was named Word of the Year for 2025 by Dictionary.com and meme of the year by KnowYourMeme. It has been mentioned by world leaders and by top creators like MrBeast and iShowSpeed.",
-      s3_t: "Born on Solana", s3_p: "$67 launched on pump.fun on Solana on September 8, 2025. Mint and freeze authority are revoked, the creator holds 0%, and the community counts tens of thousands of holders.",
+      s3_t: "The original launch", s3_p: "$67 launched on pump.fun on Solana on September 8, 2025. Mint and freeze authority are revoked, the creator holds 0%, and the community counts tens of thousands of holders.",
       src_wp: "Source: Official whitepaper ↗", src_dex: "Source: DexScreener ↗", src_data: "Source: on-chain data ↗",
       meme_title: "Why the internet can't stop saying it",
       m1_t: "The 6 7 hand sign", m1_p: "Two palms up, weighing back and forth. One motion, understood in every language.",
@@ -33,7 +33,7 @@
       buy_title: "How to buy $67",
       b1_t: "Get a wallet", b1_p: "Install a wallet for your chosen chain and fund it.",
       b2_t: "Copy the CA", b2_p: "Always copy the contract address from this site. Never trust look-alikes.",
-      b3_t: "Swap", b3_p: "Open the swap, paste the CA, and swap for $67.",
+      b3_t: "Swap", b3_p: "Open the swap on", b3_p2: ", paste the CA, and swap for $67.",
       b4_t: "Do the 6 7", b4_p: "Join the community and throw the gesture.",
       orig_site: "Original site",
       disclaimer: "$67 is a meme coin with no intrinsic value or expectation of financial return. Nothing here is financial advice. Crypto is volatile; do your own research.",
@@ -49,7 +49,7 @@
       story_title: "梗，先于一切。", story_lead: "运动先出现，代币只是人们选择在链上参与的方式。",
       s1_t: "人人都懂的手势", s1_p: "The Official 67 Coin ($67) 是全球 67 现象的代币化形态：一个梗、一个手势、一个暗号。6 7 手势和表情无处不在，从学校、游戏社区到职业体育和主流社交媒体。",
       s2_t: "年度词汇", s2_p: "“67” 被 Dictionary.com 评为 2025 年度词汇，并被 KnowYourMeme 评为年度梗。多国领导人以及 MrBeast、iShowSpeed 等顶级创作者都提到过它。",
-      s3_t: "诞生于 Solana", s3_p: "$67 于 2025 年 9 月 8 日在 Solana 上通过 pump.fun 发行。铸币权和冻结权均已放弃，创建者持仓为 0%，社区拥有数万名持有者。",
+      s3_t: "最初的发行", s3_p: "$67 于 2025 年 9 月 8 日在 Solana 上通过 pump.fun 发行。铸币权和冻结权均已放弃，创建者持仓为 0%，社区拥有数万名持有者。",
       src_wp: "来源：官方白皮书 ↗", src_dex: "来源：DexScreener ↗", src_data: "来源：链上数据 ↗",
       meme_title: "为什么全网都停不下来",
       m1_t: "6 7 手势", m1_p: "双手掌心向上，来回掂量。一个动作，所有语言都懂。",
@@ -60,7 +60,7 @@
       buy_title: "如何购买 $67",
       b1_t: "准备钱包", b1_p: "安装对应链的钱包并充值。",
       b2_t: "复制合约地址", b2_p: "请务必从本网站复制合约地址，谨防仿冒。",
-      b3_t: "兑换", b3_p: "打开兑换页面，粘贴合约地址，兑换 $67。",
+      b3_t: "兑换", b3_p: "打开", b3_p2: " 兑换页面，粘贴合约地址，兑换 $67。",
       b4_t: "比个 6 7", b4_p: "加入社区，一起比出 6 7 手势。",
       orig_site: "原始官网",
       disclaimer: "$67 是一种迷因币，没有内在价值，也不承诺任何财务回报。本站内容不构成财务建议。加密货币波动剧烈，请自行研究。",
@@ -98,6 +98,11 @@
     $$(".chart-link").forEach(function (a) { a.href = PLACEHOLDER ? (CFG.xUrl || "#") : fill(c.chart); });
     $$(".x-link").forEach(function (a) { a.href = CFG.xUrl || "#"; if (!CFG.xUrl) a.style.display = "none"; });
     $$(".tg-link").forEach(function (a) { a.href = CFG.telegramUrl || "#"; if (!CFG.telegramUrl) a.style.display = "none"; });
+    $$("[data-dex]").forEach(function (el) { el.textContent = c.dex ? " · " + c.dex : ""; });
+    $$("[data-dexname]").forEach(function (el) { el.textContent = c.dex || ""; });
+    var bt = $("#chainBadgeText"); if (bt) bt.textContent = (c.name || chain) + " · " + (c.label || chain);
+    var bd = $("#chainBadge"); if (bd) bd.dataset.chain = chain;
+    document.body.dataset.chain = chain;
     $$("#chainSwitch button").forEach(function (b) { b.classList.toggle("active", b.dataset.chain === chain); });
     var cv = $("#caValue"); if (cv) cv.textContent = CA;
   }
@@ -107,7 +112,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.dataset.chain = k; b.textContent = CHAINS[k].label || k;
       b.addEventListener("click", function () {
-        chain = k; try { localStorage.setItem("67_chain", k); } catch (e) {}
+        chain = k; try { localStorage.setItem("67_chain_eth", k); } catch (e) {}
         applyChain(); loadStats();
       });
       sw.appendChild(b);
@@ -173,7 +178,7 @@
   /* ---------- confetti ---------- */
   var cf = $("#confetti");
   if (cf && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var colors = ["#e8bf55", "#ffe9a3", "#b8862a", "#7fd19b", "#f6efd9"];
+    var colors = ["#c9d1f7", "#eef1ff", "#8c9eff", "#a78bfa", "#dfe4f5"];
     for (var j = 0; j < 36; j++) {
       var p = document.createElement("i");
       p.style.left = Math.random() * 100 + "%";
