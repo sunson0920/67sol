@@ -108,25 +108,27 @@
   // Real Video Archive — real clips from the @67officialpage feed on X
   const XV = "assets/xvideos/";
   const xvids = [
-    { id: "2135505980314300613", src: XV + "x01_2135505980314300613.mp4", poster: XV + "x01_2135505980314300613_poster.jpg", date: "Dec 22, 2026", cap: "Looks good @HTX_Global run it. 🫴 🫴 20267 is going to be a good year. #67park 🥚" },
-    { id: "2135533834204762242", src: XV + "x02_2135533834204762242.mp4", poster: XV + "x02_2135533834204762242_poster.jpg", date: "Dec 23, 2026", cap: "Good morning, six seven from Minju. The cutest way to start the day 🫴 🫴" },
-    { id: "2132164704919486630", src: XV + "x03_2132164704919486630.mp4", poster: XV + "x03_2132164704919486630_poster.jpg", date: "Dec 13, 2026", cap: "Stage lights, perfect hands, zero hesitation. Minju knows the move 💜🤏" },
-    { id: "2125257234905206995", src: XV + "x04_2125257234905206995.mp4", poster: XV + "x04_2125257234905206995_poster.jpg", date: "Nov 24, 2026", cap: "asa with the 67 hands mid-stage. perfect form" },
-    { id: "2126737732810702952", src: XV + "x05_2126737732810702952.mp4", poster: XV + "x05_2126737732810702952_poster.jpg", date: "Nov 28, 2026", cap: "jersey says 67 and the commentator took it personally" },
-    { id: "2135140063067689467", src: XV + "x06_2135140063067689467.mp4", poster: XV + "x06_2135140063067689467_poster.jpg", date: "Dec 21, 2026", cap: "TK yelling SIX SEVEN while Nur leans on her shoulder. Pure joy, pure 67 🫴 🫴" },
-    { id: "2135443009668079944", src: XV + "x07_2135443009668079944.mp4", poster: XV + "x07_2135443009668079944_poster.jpg", date: "Dec 22, 2026", cap: "Wesley doing the six seven with those tiny paws by the Christmas tree. Too cute 🫴 🫴" },
-    { id: "2132643702871040457", src: XV + "x08_2132643702871040457.mp4", poster: XV + "x08_2132643702871040457_poster.jpg", date: "Dec 15, 2026", cap: "Big kids teaching the little ones the move. Fourth, Gem and their mini-mes keep 67 in the family 💙🤏" },
+    { id: "2135505980314300613", src: XV + "x01_2135505980314300613.mp4", poster: XV + "x01_2135505980314300613_poster.jpg", ar: "1/1", date: "Dec 22, 2026", cap: "Looks good @HTX_Global run it. 🫴 🫴 20267 is going to be a good year. #67park 🥚" },
+    { id: "2135533834204762242", src: XV + "x02_2135533834204762242.mp4", poster: XV + "x02_2135533834204762242_poster.jpg", ar: "1/1", date: "Dec 23, 2026", cap: "Good morning, six seven from Minju. The cutest way to start the day 🫴 🫴" },
+    { id: "2132164704919486630", src: XV + "x03_2132164704919486630.mp4", poster: XV + "x03_2132164704919486630_poster.jpg", ar: "1/1", date: "Dec 13, 2026", cap: "Stage lights, perfect hands, zero hesitation. Minju knows the move 💜🤏" },
+    { id: "2125257234905206995", src: XV + "x04_2125257234905206995.mp4", poster: XV + "x04_2125257234905206995_poster.jpg", ar: "9/16", date: "Nov 24, 2026", cap: "asa with the 67 hands mid-stage. perfect form" },
+    { id: "2126737732810702952", src: XV + "x05_2126737732810702952.mp4", poster: XV + "x05_2126737732810702952_poster.jpg", ar: "9/16", date: "Nov 28, 2026", cap: "jersey says 67 and the commentator took it personally" },
+    { id: "2135140063067689467", src: XV + "x06_2135140063067689467.mp4", poster: XV + "x06_2135140063067689467_poster.jpg", ar: "4/5", date: "Dec 21, 2026", cap: "TK yelling SIX SEVEN while Nur leans on her shoulder. Pure joy, pure 67 🫴 🫴" },
+    { id: "2135443009668079944", src: XV + "x07_2135443009668079944.mp4", poster: XV + "x07_2135443009668079944_poster.jpg", ar: "720/904", date: "Dec 22, 2026", cap: "Wesley doing the six seven with those tiny paws by the Christmas tree. Too cute 🫴 🫴" },
+    { id: "2132643702871040457", src: XV + "x08_2132643702871040457.mp4", poster: XV + "x08_2132643702871040457_poster.jpg", ar: "9/16", date: "Dec 15, 2026", cap: "Big kids teaching the little ones the move. Fourth, Gem and their mini-mes keep 67 in the family 💙🤏" },
   ];
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const xPost = (id) => "https://x.com/67officialpage/status/" + id;
   const grid = document.getElementById("xvidGrid");
   if (grid) {
     grid.innerHTML = xvids.map((v, i) =>
-      '<article class="xvid-card" data-idx="' + i + '">' +
-        '<button class="xvid-media" type="button" data-idx="' + i + '" aria-label="Play video: ' + esc(v.cap) + '">' +
-          '<video src="' + v.src + '" poster="' + v.poster + '" muted loop playsinline preload="none" data-idx="' + i + '"></video>' +
-          '<span class="xvid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
+      '<article class="xvid-card" data-idx="' + i + '" style="--ar:' + v.ar + '">' +
+        '<button class="xvid-media" type="button" data-idx="' + i + '" aria-label="Play video with sound: ' + esc(v.cap) + '">' +
+          '<video src="' + v.src + '" poster="' + v.poster + '" muted loop playsinline preload="metadata" data-idx="' + i + '"></video>' +
+          '<span class="xvid-sheen" aria-hidden="true"></span>' +
           '<span class="xvid-num">' + String(i + 1).padStart(2, "0") + '</span>' +
+          '<span class="xvid-live" aria-hidden="true"><i></i>LIVE</span>' +
+          '<span class="xvid-expand" aria-hidden="true">🔊 ⤢</span>' +
         '</button>' +
         '<div class="xvid-info">' +
           '<p class="xvid-cap">' + esc(v.cap) + '</p>' +
@@ -136,22 +138,64 @@
     ).join("");
   }
 
-  // muted preview: hover on desktop, visible cards on touch devices
-  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  // v9: row-major masonry columns (keeps 01..08 reading order left-to-right)
+  if (grid) {
+    const cards = Array.from(grid.querySelectorAll(".xvid-card"));
+    const layoutCols = () => {
+      const n = window.innerWidth <= 760 ? 2 : (window.innerWidth <= 1100 ? 3 : 4);
+      if (grid.dataset.cols === String(n)) return;
+      grid.dataset.cols = String(n);
+      grid.innerHTML = "";
+      const cols = [];
+      for (let c = 0; c < n; c++) { const d = document.createElement("div"); d.className = "xvid-col"; grid.appendChild(d); cols.push(d); }
+      cards.forEach((card, i) => cols[i % n].appendChild(card));
+    };
+    layoutCols();
+    window.addEventListener("resize", layoutCols);
+  }
+
+  // muted autoplay previews: visible cards play (max 4 desktop / 2 mobile), pause offscreen
   const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   const cardVideos = grid ? Array.from(grid.querySelectorAll("video")) : [];
   const safePlay = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  if (grid && finePointer) {
-    grid.querySelectorAll(".xvid-card").forEach(card => {
-      const v = card.querySelector("video");
-      card.addEventListener("mouseenter", () => { if (!reduceMotion) safePlay(v); });
-      card.addEventListener("mouseleave", () => { v.pause(); });
-    });
-  } else if (grid && "IntersectionObserver" in window && !reduceMotion) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) safePlay(en.target); else en.target.pause(); });
-    }, { threshold: 0.45 });
-    cardVideos.forEach(v => io.observe(v));
+  const lbIsOpen = () => { const l = document.getElementById("lightbox"); return l && !l.hidden; };
+  if (grid && cardVideos.length) {
+    const vis = new Map();
+    const cap = () => (window.innerWidth <= 760 ? 2 : 4);
+    const update = () => {
+      if (reduceMotion || lbIsOpen()) { cardVideos.forEach(v => v.pause()); return; }
+      const ranked = cardVideos.filter(v => (vis.get(v) || 0) > 0.3).sort((a, b) => vis.get(b) - vis.get(a));
+      const active = new Set(ranked.slice(0, cap()));
+      cardVideos.forEach(v => { if (active.has(v)) { if (v.paused) safePlay(v); } else if (!v.paused) v.pause(); });
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => vis.set(en.target, en.isIntersecting ? en.intersectionRatio : 0));
+        update();
+      }, { threshold: [0, 0.3, 0.5, 0.75, 1] });
+      cardVideos.forEach(v => io.observe(v));
+    } else {
+      cardVideos.slice(0, cap()).forEach(safePlay);
+    }
+    window.addEventListener("resize", update);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) cardVideos.forEach(v => v.pause()); else update(); });
+    window.__vaultUpdate = update;
+
+    // 3D perspective tilt + specular sheen following the cursor
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduceMotion) {
+      grid.querySelectorAll(".xvid-card").forEach(card => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+          card.classList.add("tilting");
+          card.style.transform = "perspective(900px) rotateX(" + ((0.5 - ny) * 12).toFixed(2) + "deg) rotateY(" + ((nx - 0.5) * 14).toFixed(2) + "deg) translateZ(10px)";
+          card.style.setProperty("--sx", (nx * 100).toFixed(1) + "%");
+          card.style.setProperty("--sy", (ny * 100).toFixed(1) + "%");
+        });
+        card.addEventListener("pointerleave", () => { card.classList.remove("tilting"); card.style.transform = ""; });
+      });
+    }
   }
 
   // Video lightbox (sound on)
@@ -183,6 +227,7 @@
     lb.hidden = true;
     document.body.classList.remove("lb-open");
     if (lbOpener && lbOpener.focus) lbOpener.focus();
+    if (window.__vaultUpdate) window.__vaultUpdate();
   };
   if (grid) grid.addEventListener("click", (e) => {
     if (e.target.closest(".xvid-x")) return;
@@ -201,14 +246,55 @@
   const flipCap = document.getElementById("flipCaption");
   const flipBtn = document.getElementById("flipTriggerBtn");
   const splitStage = document.getElementById("splitFlapBtn");
+  // v9: mechanical 3D split-flap plates
+  const flaps = splitStage ? Array.from(splitStage.querySelectorAll(".flap")) : [];
+  flaps.forEach(f => {
+    const d = f.querySelector("span") ? f.querySelector("span").textContent : "";
+    f.dataset.digit = d;
+    f.insertAdjacentHTML("beforeend",
+      '<i class="flap-half flap-top" aria-hidden="true"><b>' + d + '</b></i>' +
+      '<i class="flap-half flap-bottom" aria-hidden="true"><b>' + d + '</b></i>' +
+      '<i class="flap-leaf" aria-hidden="true"><i class="leaf-front"><b>' + d + '</b></i><i class="leaf-back"><b>' + d + '</b></i></i>' +
+      '<i class="flap-seam" aria-hidden="true"></i><i class="flap-gloss" aria-hidden="true"></i>');
+    if (f.querySelector("span")) f.querySelector("span").style.visibility = "hidden";
+    f.classList.add("plated");
+  });
+  function setHalf(f, part, d) { const el = f.querySelector(part + " b"); if (el) el.textContent = d; }
+  function mechFlip(f, nd, delay) {
+    const od = f.dataset.digit;
+    if (od === nd) return;
+    setTimeout(() => {
+      if (reduceMotion) {
+        setHalf(f, ".flap-top", nd); setHalf(f, ".flap-bottom", nd); f.dataset.digit = nd;
+        if (f.querySelector("span")) f.querySelector("span").textContent = nd;
+        return;
+      }
+      const leaf = f.querySelector(".flap-leaf");
+      setHalf(f, ".leaf-front", od);
+      setHalf(f, ".leaf-back", nd);
+      setHalf(f, ".flap-top", nd);      // new digit waits behind the falling top leaf
+      setHalf(f, ".flap-bottom", od);   // old bottom stays until the leaf lands
+      f.classList.remove("mech-2"); f.classList.add("mech", "mech-1");
+      setTimeout(() => {
+        f.classList.remove("mech-1"); f.classList.add("mech-2");
+        setTimeout(() => {
+          setHalf(f, ".flap-bottom", nd);
+          f.classList.remove("mech", "mech-2");
+          f.dataset.digit = nd;
+          if (f.querySelector("span")) f.querySelector("span").textContent = nd;
+        }, 500);
+      }, 620);
+    }, delay);
+  }
   function toggleYearFlip() {
     is2027 = !is2027;
-    if (flapSpan) {
-      flapSpan.classList.remove("flipping");
-      void flapSpan.offsetWidth;
-      flapSpan.classList.add("flipping");
-      setTimeout(() => { flapSpan.textContent = is2027 ? "7" : "6"; }, 280);
-    }
+    const nd = is2027 ? "7" : "6";
+    if (flapLast) mechFlip(flapLast, nd, 0);
+    // cascade a quick mechanical tick across the other plates for depth
+    flaps.filter(f => f !== flapLast).forEach((f, i) => {
+      if (reduceMotion) return;
+      setTimeout(() => { const d = f.dataset.digit; f.dataset.digit = ""; mechFlip(f, d, 0); }, 90 * (i + 1));
+    });
     updateFlipCopy();
     fireworkShow();
   }
@@ -273,7 +359,7 @@
       hero_kicker: "一个梗，一个词，一枚币。",
       hero_title_1: "官方", hero_title_2: "币.",
       hero_manifesto: "从校园少年到电竞战队再到职业运动员，遍布球衣、直播、贴纸与城市墙面。此刻 <strong>6 = 2026</strong> 翻入 <strong>7 = 2027</strong>，登陆以太坊。",
-      copy_btn: "复制", hero_buy: "购买 $67 · Uniswap",
+      copy_btn: "复制", coin_hint: "拖动旋转 · 3D", hero_buy: "购买 $67 · Uniswap",
       stat_price: "价格", stat_mcap: "市值", stat_vol: "24小时成交额", stat_liq: "流动性",
       nar_eye: "01 — 04 · 67 的故事", nar_title: "为何 67<br />席卷了全世界。",
       nar_sub: "始于魔性热梗，演变为全球通用的真实暗号——从校园少年到电竞战队，甚至职业运动员。",
@@ -330,4 +416,54 @@
         document.getElementById("statLiq").textContent = fmt(p.liquidity && p.liquidity.usd);
       }).catch(() => {});
   }
+
+  // v9: lazy vault wall video + pause walls offscreen
+  const walls = Array.from(document.querySelectorAll(".wall-video"));
+  walls.forEach(v => {
+    if (reduceMotion) { v.pause(); v.removeAttribute("autoplay"); return; }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => {
+        es.forEach(en => {
+          const vid = en.target;
+          if (en.isIntersecting) {
+            if (vid.dataset.lazySrc && !vid.src) { vid.src = vid.dataset.lazySrc; }
+            safePlay(vid);
+          } else vid.pause();
+        });
+      }, { threshold: 0.01 }).observe(v);
+    }
+  });
+
+  // v9: flip stage mouse-tilt parallax
+  const flipSec = document.getElementById("yearflip");
+  const flipBg = flipSec && flipSec.querySelector(".flip-bg");
+  if (flipSec && splitStage && window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduceMotion) {
+    flipSec.addEventListener("pointermove", (e) => {
+      const r = flipSec.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2, ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      splitStage.style.transform = "rotateX(" + (-ny * 9).toFixed(2) + "deg) rotateY(" + (nx * 12).toFixed(2) + "deg)";
+      if (flipBg) flipBg.style.transform = "scale(1.06) translate3d(" + (-nx * 14).toFixed(1) + "px," + (-ny * 10).toFixed(1) + "px,0)";
+    });
+    flipSec.addEventListener("pointerleave", () => { splitStage.style.transform = ""; if (flipBg) flipBg.style.transform = ""; });
+  }
+
+  // v9: story scroll depth parallax
+  if (!reduceMotion) {
+    const px = Array.from(document.querySelectorAll(".chapter-num, .chapter-word, .sec-bgnum"));
+    let ticking = false;
+    const runPx = () => {
+      const vh = window.innerHeight;
+      px.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const c = (r.top + r.height / 2 - vh / 2) / vh;
+        const depth = el.classList.contains("chapter-word") ? -46 : (el.classList.contains("sec-bgnum") ? -70 : 26);
+        el.style.transform = "translate3d(0," + (c * depth).toFixed(1) + "px,0)";
+      });
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(runPx); } }, { passive: true });
+    runPx();
+  }
 })();
+
