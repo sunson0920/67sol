@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <div class="beam" id="beam" aria-hidden="true"></div>
@@ -199,8 +199,11 @@
 
     <!-- ============ 2026 → 2027 FLIP STAGE ============ -->
     <section id="yearflip" class="flip">
-      <video class="flip-bg" loop muted playsinline preload="none" poster="assets/video/newyear_obsidian_poster.jpg?v=7" data-lazy-src="assets/video/newyear_obsidian.mp4?v=11"></video>
-      <div class="flip-scrim"></div>
+      <video class="wall-video flip-wall" loop muted playsinline preload="none" poster="assets/video/wall_mosaic_poster.jpg?v=11" aria-hidden="true" tabindex="-1" data-lazy-src="assets/video/wall_mosaic.mp4?v=11"></video>
+      <div class="flip-scrim" aria-hidden="true"></div>
+      <canvas id="flipFxCanvas" class="flip-fx" aria-hidden="true"></canvas>
+      <div class="flip-rail flip-rail-l" aria-hidden="true"><span>6 = 2026</span></div>
+      <div class="flip-rail flip-rail-r" aria-hidden="true"><span>7 = 2027</span></div>
       <div class="wrap flip-in">
         <div class="flip-head">
           <span class="eyebrow" data-i18n="flip_eye">6 = 2026 · 7 = 2027</span>
@@ -253,7 +256,6 @@
 
     <!-- ============ HOW TO BUY ============ -->
     <section id="buy" class="buy">
-      <div class="sec-bgnum sec-bgnum-right" aria-hidden="true">ETH</div>
       <div class="wrap buy-head">
         <div>
           <span class="eyebrow" data-i18n="buy_eye">ETHEREUM MAINNET</span>
@@ -261,52 +263,95 @@
         </div>
         <div class="buy-ca">
           <span class="ca-chain"><i></i>ETH</span>
+          <span class="ca-label">CA</span>
           <code class="ca-value ca-dup">0xcomingsoon</code>
           <button class="btn-copy copy-dup" type="button" data-i18n="copy_btn">Copy</button>
         </div>
       </div>
       <div class="wrap rail">
-        <div class="rail-step">
+        <div class="rail-line" aria-hidden="true"></div>
+        <article class="rail-step">
           <span class="rail-num">01</span>
           <h3 data-i18n="st1_t">Get an Ethereum Wallet</h3>
           <p data-i18n="st1_p">Install MetaMask or Rabby Wallet and fund it with ETH on Ethereum Mainnet.</p>
-        </div>
-        <div class="rail-step">
+        </article>
+        <article class="rail-step">
           <span class="rail-num">02</span>
           <h3 data-i18n="st2_t">Verify Official CA</h3>
           <p data-i18n="st2_p">Copy the verified Ethereum contract address from this page once live (currently 0xcomingsoon).</p>
-        </div>
-        <div class="rail-step">
+        </article>
+        <article class="rail-step">
           <span class="rail-num">03</span>
           <h3 data-i18n="st3_t">Swap on Uniswap</h3>
           <p data-i18n="st3_p">Connect to Uniswap on Ethereum Mainnet, paste the CA, and swap ETH for $67.</p>
-        </div>
+        </article>
+        <article class="rail-step rail-step-gold">
+          <span class="rail-num">04</span>
+          <h3 data-i18n="st4_t">Scream SIIIIX SEVEEENNN!</h3>
+          <p data-i18n="st4_p">Then scream SIIIIX SEVEEENNN! with the global community.</p>
+        </article>
       </div>
       <div class="wrap buy-cta">
         <a id="buySectionBtn" class="btn-gold btn-lg" href="#" target="_blank" rel="noopener noreferrer" data-i18n="hero_buy">Buy $67 · Uniswap</a>
-        <span class="buy-scream" data-i18n="st4_p">Then scream SIIIIX SEVEEENNN! with the global community.</span>
+        <a id="buyChartBtn" class="btn-line btn-lg" href="https://dexscreener.com/ethereum" target="_blank" rel="noopener noreferrer">DexScreener ↗</a>
+        <a id="buyScanBtn" class="btn-line btn-lg" href="#" target="_blank" rel="noopener noreferrer">Etherscan ↗</a>
+        <div class="buy-ca buy-ca-cta">
+          <span class="ca-chain"><i></i>ETH</span>
+          <span class="ca-label">CA</span>
+          <code class="ca-value ca-dup">0xcomingsoon</code>
+          <button class="btn-copy copy-dup" type="button" data-i18n="copy_btn">Copy</button>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ CHANNELS & FOOTER ============ -->
-  <footer class="footer" id="channels">
-    <div class="footer-giant" aria-hidden="true">67</div>
-    <div class="wrap">
-      <div class="channels-head">
-        <div>
-          <span class="eyebrow" data-i18n="comm_label">OFFICIAL 67 CHANNELS</span>
-          <h2 class="sec-title" data-i18n="comm_title">Join the<br />Movement.</h2>
+  <!-- ============ CHANNELS & FOOTER — GRAND FINALE ============ -->
+  <footer class="footer finale" id="channels">
+    <video class="wall-video finale-wall" loop muted playsinline preload="none" poster="assets/video/wall_mosaic_poster.jpg?v=11" aria-hidden="true" tabindex="-1" data-lazy-src="assets/video/wall_mosaic.mp4?v=11"></video>
+    <div class="finale-scrim" aria-hidden="true"></div>
+    <div class="finale-frame" aria-hidden="true"></div>
+    <div class="wrap finale-in">
+      <div class="finale-copy">
+        <span class="eyebrow" data-i18n="comm_label">OFFICIAL 67 CHANNELS</span>
+        <h2 class="sec-title finale-title" data-i18n="comm_title_v12">Join the<br /><span class="gold-text">Movement.</span></h2>
+        <p class="sec-sub finale-sub" data-i18n="fin_sub">From kids, to esports teams, to pro athletes. 6 = 2026 flips into 7 = 2027 on Ethereum. SIIIIX SEVEEENNN!</p>
+        <div class="finale-ca">
+          <span class="ca-chain"><i></i>ETH</span>
+          <span class="ca-label">CA</span>
+          <code class="ca-value ca-dup">0xcomingsoon</code>
+          <button class="btn-copy copy-dup" type="button" data-i18n="copy_btn">Copy</button>
         </div>
-        <img src="assets/logo.png?v=7" alt="The Official 67 Coin" class="footer-logo" />
       </div>
-      <div class="channels" id="commLinks"></div>
-      <div class="footer-bottom">
-        <p class="disclaimer" data-i18n="disclaimer">
-          $67 (The Official 67 Coin) is a community meme token with no intrinsic value or expectation of financial return. Nothing on this site is financial advice. Always verify the contract address before swapping.
-        </p>
-        <p class="copyright">© 2026–2027 The Official 67 Coin · #67to67Billion</p>
+      <div class="finale-stage" aria-hidden="true">
+        <span class="fin-orbit fin-orbit-a"></span>
+        <span class="fin-orbit fin-orbit-b"></span>
+        <span class="fin-orbit fin-orbit-c"></span>
+        <div class="fin-medallion"><img src="assets/coin_face.jpg?v=11" alt="" width="1024" height="1024" loading="lazy" decoding="async" /></div>
+        <span class="fin-caption"><span>6 = 2026</span><i>→</i><span class="gold-text">7 = 2027</span></span>
       </div>
+    </div>
+    <div class="wrap channels" id="commLinks"></div>
+    <div class="wrap footer-base">
+      <div class="footer-brand">
+        <img src="assets/logo.png?v=7" alt="" class="footer-mark" width="560" height="560" loading="lazy" decoding="async" />
+        <div>
+          <b>The Official 67 Coin ($67)</b>
+          <span class="footer-meta"><span class="eth-chip eth-chip-sm"><i></i>Ethereum</span><span>#67to67Billion · CA: <code class="ca-dup">0xcomingsoon</code></span></span>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#narrative" data-i18n="nav_story">Story</a>
+        <a href="#yearflip" data-i18n="nav_flip">2026 → 2027</a>
+        <a href="#vault" data-i18n="nav_vault">Archive</a>
+        <a href="#buy" data-i18n="nav_buy">How to Buy</a>
+        <a href="#channels" data-i18n="nav_channels">Channels</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p class="disclaimer" data-i18n="disclaimer">
+        $67 (The Official 67 Coin) is a community meme token with no intrinsic value or expectation of financial return. Nothing on this site is financial advice. Always verify the contract address before swapping.
+      </p>
+      <p class="copyright">© 2026–2027 The Official 67 Coin · #67to67Billion</p>
     </div>
   </footer>
 
@@ -327,7 +372,7 @@
   </div>
 
   <script src="config.js?v=7"></script>
-  <script src="app.js?v=11"></script>
-  <script type="module" src="coin3d.js?v=11"></script>
+  <script src="app.js?v=12"></script>
+  <script type="module" src="coin3d.js?v=12"></script>
 </body>
 </html>

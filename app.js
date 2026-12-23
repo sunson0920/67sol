@@ -14,8 +14,12 @@
   const chartUrl = caLive ? fmtUrl(chain.chart) : "https://dexscreener.com/ethereum";
   const chartBtn = document.getElementById("heroChartBtn");
   if (chartBtn) chartBtn.href = chartUrl;
-  const scanBtn = document.getElementById("heroScanBtn");
-  if (scanBtn) scanBtn.href = fmtUrl(chain.explorer);
+  ["heroScanBtn", "buyScanBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = fmtUrl(chain.explorer);
+  });
+  const buyChart = document.getElementById("buyChartBtn");
+  if (buyChart) buyChart.href = chartUrl;
   document.querySelectorAll("#caValue, .ca-dup").forEach(el => { el.textContent = ca; });
 
   // Official channels
@@ -25,8 +29,12 @@
   ].filter(x => x.url);
   const commWrap = document.getElementById("commLinks");
   if (commWrap) {
+    const ICONS = {
+      X: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+      DexScreener: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 8.2 12l3.6 3.4L21 6.5"/><path d="M15.5 6.5H21V12"/><path d="M3 21h18" opacity=".55"/></svg>',
+    };
     commWrap.innerHTML = commList.map(c =>
-      '<a class="comm-link" href="' + c.url + '" target="_blank" rel="noopener noreferrer"><span><b>' + c.label + '</b><small>' + c.handle + '</small></span><i>↗</i></a>'
+      '<a class="comm-link" href="' + c.url + '" target="_blank" rel="noopener noreferrer"><span class="comm-ico">' + (ICONS[c.label] || '') + '</span><span><b>' + c.label + '</b><small>' + c.handle + '</small></span><i class="comm-go">↗</i></a>'
     ).join("");
   }
 
@@ -323,7 +331,7 @@
       setTimeout(() => { const d = f.dataset.digit; f.dataset.digit = ""; mechFlip(f, d, 0); }, 90 * (i + 1));
     });
     updateFlipCopy();
-    fireworkShow();
+    if (is2027) { if (window.__flipVolley) window.__flipVolley(true); } else if (window.__flipVolley) window.__flipVolley(false);
   }
   function updateFlipCopy() {
     if (!flipCap || !flipBtn) return;
@@ -342,7 +350,7 @@
   }
   const screamBtn = document.getElementById("screamBtn");
   if (screamBtn) screamBtn.addEventListener("click", (e) => {
-    fireworkShow();
+    if (window.__flipVolley) window.__flipVolley(true);
     const el = screamBtn;
     el.classList.remove("shout");
     spawnBurst(e.clientX || W / 2, e.clientY || H / 2, 40);
@@ -410,7 +418,10 @@
       st4_p: "然后与全球社区一起呐喊 SIIIIX SEVEEENNN!",
       comm_label: "官方 67 社区频道", comm_title: "加入这场<br />文化浪潮。",
       disclaimer: "$67（The Official 67 Coin）为社区文化迷因代币，无内在价值或财务回报预期，不构成投资建议。交易前请务必核对合约地址。",
-      mob_buy: "购买 $67", mob_copy: "复制 CA"
+      mob_buy: "购买 $67", mob_copy: "复制 CA",
+      st4_t: "呐喊 SIIIIX SEVEEENNN!",
+      comm_title_v12: "加入这场<br /><span class=\"gold-text\">文化浪潮。</span>",
+      fin_sub: "从校园少年到电竞战队再到职业运动员。6 = 2026 翻入 7 = 2027，登陆以太坊。SIIIIX SEVEEENNN!"
     }
   };
   const EN_DEFAULTS = {};
@@ -444,7 +455,7 @@
       }).catch(() => {});
   }
 
-  // v11: unified strict viewport/visibility/lightbox gating for ALL background videos (hero-wall, flip-bg, vault-wall)
+  // v12: unified strict gating for ALL background videos (hero, flip, vault, finale) — at most ONE plays at a time
   const bgVids = Array.from(document.querySelectorAll(".wall-video, .flip-bg"));
   const bgVis = new Map();
   let bgForcePause = false;
@@ -452,22 +463,26 @@
     if (typeof forcePause === "boolean") bgForcePause = forcePause;
     if (reduceMotion || document.hidden || bgForcePause || lbIsOpen()) {
       bgVids.forEach(v => { if (!v.paused) v.pause(); });
+      if (window.__flipFxSync) window.__flipFxSync();
       return;
     }
-    // Never play two wall-video elements simultaneously; pick highest-ratio visible bg video(s)
-    const heroWall = document.querySelector(".hero-wall");
-    const vaultWall = document.querySelector(".vault-wall");
-    const heroVisible = heroWall && (bgVis.get(heroWall) || 0) > 0.05;
+    let best = null, bestR = 0.05;
     bgVids.forEach(v => {
-      const ratio = bgVis.get(v) || 0;
-      const blockedByHero = (v === vaultWall && heroVisible);
-      if (ratio > 0.05 && !blockedByHero) {
+      const r = bgVis.get(v) || 0;
+      if (r > bestR) { bestR = r; best = v; }
+    });
+    // prefer the currently playing one while it is still well visible (avoid flicker between neighbours)
+    const cur = bgVids.find(v => !v.paused);
+    if (cur && (bgVis.get(cur) || 0) > 0.2 && (!best || best === cur || bestR < (bgVis.get(cur) || 0) + 0.25)) best = cur;
+    bgVids.forEach(v => {
+      if (v === best) {
         if (v.dataset.lazySrc && !v.src) { v.src = v.dataset.lazySrc; }
         if (v.paused) safePlay(v);
       } else if (!v.paused) {
         v.pause();
       }
     });
+    if (window.__flipFxSync) window.__flipFxSync();
   }
   window.__bgSync = syncBgVideos;
   bgVids.forEach(v => {
@@ -476,14 +491,20 @@
       new IntersectionObserver(es => {
         es.forEach(en => bgVis.set(en.target, en.isIntersecting ? en.intersectionRatio : 0));
         syncBgVideos();
-      }, { threshold: [0, 0.05, 0.25] }).observe(v);
+      }, { threshold: [0, 0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 1] }).observe(v);
     }
   });
   document.addEventListener("visibilitychange", () => syncBgVideos());
+  // v12: run finale medallion/orbit animations only while the finale is on screen
+  const finEl = document.querySelector(".footer.finale");
+  if (finEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(es => { finEl.classList.toggle("fin-live", es[0].isIntersecting && !document.hidden); }, { threshold: 0.02 }).observe(finEl);
+  } else if (finEl) finEl.classList.add("fin-live");
+
 
   // v11: flip stage mouse-tilt parallax (cached rect + rAF coalesced)
   const flipSec = document.getElementById("yearflip");
-  const flipBg = flipSec && flipSec.querySelector(".flip-bg");
+  const flipBg = flipSec && flipSec.querySelector(".flip-wall");
   if (flipSec && splitStage && window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduceMotion) {
     let fRect = null, fRaf = 0, fx = 0, fy = 0;
     flipSec.addEventListener("pointerenter", () => { fRect = flipSec.getBoundingClientRect(); }, { passive: true });
@@ -544,5 +565,165 @@
     window.addEventListener("resize", () => { measurePx(); runPx(); }, { passive: true });
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(runPx); } }, { passive: true });
   }
+  // v12: scoped champagne-gold fireworks canvas for #yearflip (pre-rendered glow sprites, no shadowBlur)
+  (function flipFx() {
+    const sec = document.getElementById("yearflip");
+    const cv = document.getElementById("flipFxCanvas");
+    if (!sec || !cv) return;
+    const g = cv.getContext("2d");
+    if (!g) return;
+    const mobile = window.innerWidth <= 760;
+    const dpr = mobile ? 0.75 : 0.7; // backing buffer below CSS pixels: cheap compositing over the live mosaic
+    let W = 0, H = 0;
+    function size() {
+      const r = sec.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    let rsT = 0;
+    window.addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(size, 150); }, { passive: true });
+
+    // glow sprites: [core colour, glow colour]
+    const PAL = [
+      ["#fffbe8", "255,214,110"],
+      ["#fff4cc", "255,196,80"],
+      ["#ffffff", "255,236,190"],
+      ["#ffe9a8", "240,170,60"],
+    ];
+    const sprites = PAL.map(([core, glow]) => {
+      const c = document.createElement("canvas"); c.width = c.height = 64;
+      const x = c.getContext("2d");
+      const rg = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      rg.addColorStop(0, core);
+      rg.addColorStop(0.18, core);
+      rg.addColorStop(0.36, "rgba(" + glow + ",0.75)");
+      rg.addColorStop(1, "rgba(" + glow + ",0)");
+      x.fillStyle = rg; x.fillRect(0, 0, 64, 64);
+      return c;
+    });
+
+    const parts = [];   // sparks
+    const rockets = []; // rising shells
+    const flashes = []; // bloom at burst
+    const MAXP = mobile ? 420 : 900;
+    let raf = 0, last = 0, visible = false, ambientT = 0, nextAmbient = 1.2, t = 0;
+
+    function burst(x, y, scale, soft) {
+      const k = Math.max(0.7, Math.min(1.6, Math.min(W, H * 1.6) / 1000));
+      const pal = Math.floor(Math.random() * PAL.length);
+      const willow = Math.random() < 0.4;
+      const n = Math.round((soft ? 30 : (willow ? 84 : 104)) * (mobile ? 0.6 : 1));
+      for (let i = 0; i < n && parts.length < MAXP; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
+        const sp = (willow ? 130 + Math.random() * 230 : 210 + Math.random() * 330) * scale * k * (0.75 + Math.random() * 0.35);
+        parts.push({
+          x, y, px: x, py: y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 1, decay: willow ? 0.2 + Math.random() * 0.12 : 0.36 + Math.random() * 0.2,
+          grav: willow ? 70 : 46, drag: willow ? 0.9 : 1.6,
+          size: (willow ? 15 : 17) * scale * k * (0.8 + Math.random() * 0.5),
+          s: Math.random() < 0.18 ? 2 : pal, tw: Math.random() * 6.28,
+        });
+      }
+      flashes.push({ x, y, r: 34 * scale * k, life: soft ? 0.5 : 0.9, s: pal });
+    }
+    function launch(tx, ty, soft) {
+      const x0 = tx + (Math.random() - 0.5) * W * 0.08;
+      rockets.push({ x: x0, y: H + 10, px: x0, py: H + 10, tx, ty, vy: -(H - ty) * (soft ? 0.95 : 1.15), soft, scale: soft ? 0.7 : 1.1 + Math.random() * 0.45 });
+    }
+    function volley(grand) {
+      if (reduceMotion) { return; }
+      const spots = grand
+        ? (mobile ? [[0.2, 0.12], [0.8, 0.1], [0.5, 0.06], [0.12, 0.3], [0.88, 0.28], [0.35, 0.16]] : [[0.14, 0.3], [0.86, 0.26], [0.5, 0.1], [0.27, 0.2], [0.73, 0.18], [0.07, 0.52], [0.93, 0.5], [0.4, 0.12], [0.6, 0.34]])
+        : [[0.2, 0.3], [0.8, 0.28], [0.5, 0.2]];
+      spots.forEach((p, i) => setTimeout(() => {
+        if (!visible || document.hidden) return;
+        launch(W * p[0], H * p[1], false);
+        if (!raf) startLoop();
+      }, i * 170));
+    }
+    window.__flipVolley = volley;
+
+    function step(now) {
+      raf = 0;
+      if (!visible || document.hidden || lbIsOpen()) { last = 0; g.clearRect(0, 0, W, H); return; }
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+      last = now; t += dt;
+      g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = "lighter";
+
+      // ambient: drifting champagne sparks + occasional soft distant burst near the horizon edges
+      if (!reduceMotion) {
+        ambientT += dt;
+        if (Math.random() < dt * (mobile ? 6 : 12) && parts.length < MAXP) {
+          const side = Math.random() < 0.5;
+          const x = side ? Math.random() * W * 0.22 : W - Math.random() * W * 0.22;
+          parts.push({ x, y: H * (0.55 + Math.random() * 0.45), px: x, py: 0, vx: (Math.random() - 0.5) * 14, vy: -(18 + Math.random() * 30),
+            life: 1, decay: 0.22 + Math.random() * 0.2, grav: -2, drag: 0.2, size: 4 + Math.random() * 4, s: Math.random() < 0.5 ? 0 : 1, tw: Math.random() * 6.28, amb: true });
+          parts[parts.length - 1].py = parts[parts.length - 1].y;
+        }
+        if (ambientT > nextAmbient) {
+          ambientT = 0; nextAmbient = 2.6 + Math.random() * 2.4;
+          const left = Math.random() < 0.5;
+          launch(W * (left ? 0.06 + Math.random() * 0.16 : 0.78 + Math.random() * 0.16), H * (0.14 + Math.random() * 0.3), true);
+        }
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.px = r.x; r.py = r.y;
+        r.y += r.vy * dt; r.vy += 260 * dt;
+        r.x += (r.tx - r.x) * Math.min(1, dt * 3);
+        g.globalAlpha = 0.85;
+        g.strokeStyle = "rgba(255,226,150,.8)"; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(r.px, r.py + 26); g.lineTo(r.x, r.y); g.stroke();
+        g.drawImage(sprites[0], r.x - 7, r.y - 7, 14, 14);
+        if (r.y <= r.ty || r.vy >= -20) { burst(r.x, r.y, r.scale, r.soft); rockets.splice(i, 1); }
+      }
+
+      for (let i = flashes.length - 1; i >= 0; i--) {
+        const f = flashes[i];
+        f.life -= dt * 2.2; f.r += dt * 220;
+        if (f.life <= 0) { flashes.splice(i, 1); continue; }
+        const sz = f.r * 3;
+        g.globalAlpha = Math.max(0, f.life) * 0.55;
+        g.drawImage(sprites[f.s], f.x - sz / 2, f.y - sz / 2, sz, sz);
+      }
+
+      g.lineCap = "round";
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life -= p.decay * dt;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        p.px = p.x; p.py = p.y;
+        const d = Math.max(0, 1 - p.drag * dt);
+        p.vx *= d; p.vy = p.vy * d + p.grav * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        const tw = 0.7 + 0.3 * Math.sin(t * 22 + p.tw);
+        g.globalAlpha = Math.min(1, p.life * 1.3) * tw * (p.amb ? 0.7 : 1);
+        if (!p.amb) {
+          g.strokeStyle = p.s === 2 ? "rgba(255,250,235,.9)" : "rgba(255,214,120,.85)";
+          g.lineWidth = Math.max(0.8, p.size * 0.22 * p.life);
+          g.beginPath(); g.moveTo(p.px - (p.x - p.px) * 1.6, p.py - (p.y - p.py) * 1.6); g.lineTo(p.x, p.y); g.stroke();
+        }
+        const sz = p.size * (0.5 + p.life * 0.7);
+        g.drawImage(sprites[p.s], p.x - sz / 2, p.y - sz / 2, sz, sz);
+      }
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = "source-over";
+      raf = requestAnimationFrame(step);
+    }
+    function startLoop() { if (!raf && visible && !document.hidden && !lbIsOpen()) { last = 0; raf = requestAnimationFrame(step); } }
+    function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } last = 0; }
+    window.__flipFxSync = () => { if (visible && !document.hidden && !lbIsOpen() && !reduceMotion) startLoop(); else stopLoop(); };
+    window.__flipFxState = () => ({ running: !!raf, parts: parts.length, rockets: rockets.length });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; window.__flipFxSync(); }, { threshold: 0.02 }).observe(sec);
+    } else { visible = true; window.__flipFxSync(); }
+    document.addEventListener("visibilitychange", () => window.__flipFxSync());
+  })();
+
 })();
 
