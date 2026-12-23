@@ -1,385 +1,292 @@
-(function () {
-  "use strict";
-  var CFG = window.SITE_CONFIG || {};
-  var CA = CFG.ca || "0xcomingsoon";
-  var PLACEHOLDER = !CA || /^0xcomingsoon$/i.test(CA);
-  var CHAINS = CFG.chains || {};
-  var CHAIN_IDS = { ETH: "ethereum", BSC: "bsc", SOL: "solana", BASE: "base" };
+(() => {
+  const CFG = window.SITE_CONFIG || {};
+  const chain = (CFG.chains && CFG.chains.ETH) || { buy: "#", chart: "#", explorer: "#" };
+  const ca = CFG.ca || "0xcomingsoon";
+  const fmtUrl = (tpl) => (tpl || "#").replace("{ca}", encodeURIComponent(ca));
 
-  var $ = function (s) { return document.querySelector(s); };
-  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  // Wire Ethereum links
+  const buyUrl = fmtUrl(chain.buy);
+  ["navBuyBtn", "heroBuyBtn", "mobileBuyBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = buyUrl;
+  });
+  const chartBtn = document.getElementById("heroChartBtn");
+  if (chartBtn) chartBtn.href = fmtUrl(chain.chart);
+  const scanBtn = document.getElementById("heroScanBtn");
+  if (scanBtn) scanBtn.href = fmtUrl(chain.explorer);
+  const caEl = document.getElementById("caValue");
+  if (caEl) caEl.textContent = ca;
 
-  var savedChain = null;
-  try { savedChain = localStorage.getItem("67_chain_v3"); } catch (e) {}
-  var chain = "ETH";
+  // Community links (all verified from DexScreener)
+  const commList = [
+    { label: "Website", url: CFG.websiteUrl },
+    { label: "X", url: CFG.xUrl },
+    { label: "YouTube", url: CFG.youtubeUrl },
+    { label: "TikTok", url: CFG.tiktokUrl },
+    { label: "Instagram", url: CFG.instagramUrl },
+    { label: "Discord", url: CFG.discordUrl },
+    { label: "GitHub", url: CFG.githubUrl },
+    { label: "Telegram", url: CFG.telegramUrl },
+  ].filter(x => x.url);
+  const commWrap = document.getElementById("commLinks");
+  if (commWrap) {
+    commWrap.innerHTML = commList.map(c =>
+      '<a class="comm-link" href="' + c.url + '" target="_blank" rel="noopener noreferrer">' + c.label + ' ↗</a>'
+    ).join("");
+  }
 
-  var savedLang = "en";
-  try { savedLang = localStorage.getItem("67_lang_v3") || "en"; } catch (e) {}
-  var lang = savedLang === "zh" ? "zh" : "en";
-  var activeYear = "2027";
+  // Copy CA
+  function copyCa(btn) {
+    if (navigator.clipboard) navigator.clipboard.writeText(ca).catch(() => {});
+    const prev = btn.textContent;
+    btn.textContent = lang === "zh" ? "已复制!" : "Copied!";
+    spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 28);
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  }
+  const copyBtn = document.getElementById("copyCaBtn");
+  const mobCopy = document.getElementById("mobileCopyBtn");
+  if (copyBtn) copyBtn.addEventListener("click", () => copyCa(copyBtn));
+  if (mobCopy) mobCopy.addEventListener("click", () => copyCa(mobCopy));
 
-  var I18N = {
-    en: {
-      nav_flip: "2026 → 2027", nav_story: "Story", nav_meme: "The Meme", nav_gallery: "Gallery", nav_buy: "How to Buy",
-      eyebrow: "6 = 2026 · 7 = 2027 · Est. 2025",
-      hero_small: "The Official", hero_coin: "Coin",
-      hero_sub: "6 is 2026. 7 is New Year 2027. A global meme, gesture, and signal bridging the old year into the next — now on-chain.",
-      hero_badge: "3D COIN · 2026 → 2027",
-      buy: "Buy $67", follow: "Follow on X", copy: "Copy", copy_ca: "Copy CA", view_chart: "View Chart",
-      s_price: "Price", s_mc: "Market Cap", s_vol: "24h Volume", s_liq: "Liquidity", s_chart: "Chart",
-      yf_h: "6 → 7: The Year Flip.",
-      yf_lead: "6 is the 6 of 2026. 7 is the 7 of New Year 2027. Every midnight countdown from '26 into '27 is literally 6 becoming 7.",
-      yf_26_tag: "6 = YEAR 2026",
-      yf_26_title: "The year 67 conquered the world",
-      yf_26_body: "Throughout 2026, the playful 6-7 hand gesture swept classrooms, stadiums, livestreams, and global timelines — turning two digits into a shared cultural signal.",
-      yf_27_tag: "7 = NEW YEAR 2027",
-      yf_27_title: "Crossing into 2027 on-chain",
-      yf_27_body: "When the clock strikes midnight, 2026 becomes 2027 — 6 becomes 7. The gesture that defined 2026 steps into the New Year as a luminous Ethereum community coin.",
-      yf_btn: "Flip 2026 ↔ 2027",
-      yf_hint: "Click the clock or tabs to switch chapter",
-      yf_vcap: "New Year's Eve 2026 → 2027 · Global 67 Fireworks Celebration",
-      st_h: "The meme came first.",
-      st_q: "The movement came first. Now 6 (2026) turns into 7 (2027), and the signal lives on-chain.",
-      st0_h: "6 = 2026 · 7 = 2027",
-      st0_p: "Two digits carry double meaning: the iconic 6-7 hand sign and the exact turn of the calendar from 2026 into New Year 2027. One ticker captures the entire midnight crossover.",
-      st1_h: "A gesture everyone knows",
-      st1_p: "The Official 67 Coin ($67) is the tokenized form of the global 67 phenomenon: a meme, a gesture, and a signal. The 6 7 hand gesture and emote shows up everywhere, from schools and gaming communities to professional sports and mainstream social media.",
-      st2_h: "Word of the Year",
-      st2_p: '"67" was named Word of the Year for 2025 by Dictionary.com and meme of the year by KnowYourMeme. It has been mentioned by world leaders and by top creators like MrBeast and iShowSpeed.',
-      st3_h: "The original launch",
-      st3_p: "$67 originally launched on pump.fun on Solana on September 8, 2025. Mint and freeze authority were revoked, the creator holds 0%, and the community grew to tens of thousands of holders before expanding to Ethereum.",
-      src_wp: "Source: Official whitepaper ↗", src_oc: "Source: 67coin.com ↗",
-      mm_h: "Why the internet can't stop saying it",
-      mm1_h: "The 6 7 hand sign", mm1_p: "Two palms up, weighing back and forth. One motion, understood in every language — and now the signature countdown wave into 2027.",
-      mm2_h: "Word of the Year", mm2_p: "Dictionary.com's Word of the Year & KnowYourMeme's Meme of the Year.",
-      mm3_p: "The rallying cry engraved on the gold rim of the coin itself.",
-      mm4_h: "Two years, one ticker", mm4_p: "6 closes 2026. 7 opens 2027. Built for the New Year crossover.",
-      mint_k: "SCROLL-REACTIVE COIN MINT", mint_sub: "Tiles lock cleanly into the golden 67 medallion as you scroll past.",
-      gal_h: "The 67 × 2027 Archive",
-      gal_sub: "Original Ethereum Crystal Dawn & New Year 2027 artworks. Hover to pause, click any piece to inspect full screen.",
-      buy_h: "How to buy $67",
-      b1_h: "Get a wallet", b1_p: "Install an Ethereum wallet such as MetaMask or Rabby and fund it with ETH.",
-      b2_h: "Copy the CA", b2_p: "Always copy the contract address directly from this site. Never trust look-alikes.",
-      b3_h: "Swap", b3_p1: "Open the swap on ", b3_p2: ", paste the CA, and swap for $67.",
-      b4_h: "Welcome 2027", b4_p: "Join the community, throw the 6-7 gesture, and cross from 2026 into 2027 together.",
-      orig_site: "Original site",
-      disc: "$67 is a meme coin with no intrinsic value or expectation of financial return. Nothing here is financial advice. Crypto is volatile; do your own research.",
-      copied: "CA copied!", copied_soon: "CA coming soon · copied!"
-    },
-    zh: {
-      nav_flip: "2026 → 2027", nav_story: "故事", nav_meme: "梗文化", nav_gallery: "图库", nav_buy: "如何购买",
-      eyebrow: "6 = 2026 · 7 = 2027 · 始于 2025",
-      hero_small: "官方", hero_coin: "币",
-      hero_sub: "6 代表 2026，7 代表新年 2027。一个跨越国家、语言与年代的全球手势与暗号，如今在链上迎接新年。",
-      hero_badge: "3D 金币 · 2026 → 2027",
-      buy: "购买 $67", follow: "关注 X", copy: "复制", copy_ca: "复制合约", view_chart: "查看行情",
-      s_price: "价格", s_mc: "市值", s_vol: "24小时成交", s_liq: "流动性", s_chart: "行情图",
-      yf_h: "6 → 7：跨年翻转。",
-      yf_lead: "6 是 2026 的 6，7 是新年 2027 的 7。每一次从 26 迈向 27 的午夜倒计时，都是 6 翻转为 7。",
-      yf_26_tag: "6 = 2026 年",
-      yf_26_title: "67 席卷全球的一年",
-      yf_26_body: "整个 2026 年，标志性的 6-7 双手掂量手势风靡校园、赛场、直播与社交媒体，让两个数字成为全球共同的暗号。",
-      yf_27_tag: "7 = 2027 新年",
-      yf_27_title: "在以太坊链上迈入 2027",
-      yf_27_body: "当午夜钟声敲响，2026 翻转为 2027——6 成为 7。定义 2026 的文化热梗，以闪耀的以太坊社区代币姿态开启 2027 新篇章。",
-      yf_btn: "切换 2026 ↔ 2027",
-      yf_hint: "点击翻页时钟或上方标签切换篇章",
-      yf_vcap: "2026 → 2027 跨年之夜 · 全球 67 金色烟花盛典",
-      st_h: "梗文化先于一切。",
-      st_q: "文化浪潮先于代币。如今 6（2026）翻转为 7（2027），全球暗号正式上链。",
-      st0_h: "6 = 2026 · 7 = 2027",
-      st0_p: "两个数字承载双重含义：风靡全网的 6-7 手势，以及日历从 2026 迈向 2027 新年的历史时刻。一个代号定格整个跨年瞬间。",
-      st1_h: "人人都懂的手势",
-      st1_p: "官方 67 币（$67）是全球 67 现象的链上化身：一个热梗、一个手势、一个暗号。双手交替掂量的 6-7 动作活跃于校园、游戏社区、职业赛场与主流社交平台。",
-      st2_h: "年度热词",
-      st2_p: "“67”被 Dictionary.com 评为 2025 年度热词，并被 KnowYourMeme 评为年度热梗，曾被多国政要及 MrBeast、iShowSpeed 等顶级创作者提及。",
-      st3_h: "最初的启航",
-      st3_p: "$67 最早于 2025 年 9 月 8 日在 Solana 的 pump.fun 公平发射，铸造与冻结权限均已放弃，创建者持有 0%，社区持币人数达数万，如今拓展至以太坊。",
-      src_wp: "来源：官方白皮书 ↗", src_oc: "来源：67coin.com ↗",
-      mm_h: "为什么全网都在说 67",
-      mm1_h: "6 7 标志手势", mm1_p: "双手掌心向上交替掂量，无需翻译即可读懂——也是迈向 2027 的跨年招牌手势。",
-      mm2_h: "年度热词", mm2_p: "Dictionary.com 年度热词 & KnowYourMeme 年度热梗。",
-      mm3_p: "铭刻在 67 金币边缘的社区口号。",
-      mm4_h: "两年一线，同一代号", mm4_p: "6 为 2026 收官，7 为 2027 启幕，专为跨年而生。",
-      mint_k: "滚动铸币拼图", mint_sub: "向下滚动，碎片将精准拼合为完整的 67 金币徽章。",
-      gal_h: "67 × 2027 艺术典藏",
-      gal_sub: "以太坊晨曦水晶 × 2027 新年原创系列。悬停可暂停，点击任意作品全屏欣赏。",
-      buy_h: "如何购买 $67",
-      b1_h: "准备钱包", b1_p: "安装以太坊钱包（如 MetaMask 或 Rabby）并充值 ETH。",
-      b2_h: "复制合约地址", b2_p: "请务必仅从本官网复制合约地址，切勿轻信仿盘。",
-      b3_h: "兑换代币", b3_p1: "打开 ", b3_p2: " 兑换页面，粘贴合约地址并兑换 $67。",
-      b4_h: "共迎 2027", b4_p: "加入社区，摆出 6-7 手势，一起从 2026 迈向 2027。",
-      orig_site: "原始官网",
-      disc: "$67 为迷因币，不具内在价值，亦不构成任何财务回报预期。本页内容不构成投资建议，加密资产波动剧烈，请自行研究。",
-      copied: "已复制合约地址！", copied_soon: "合约即将上线 · 已复制！"
-    }
-  };
-
-  var GALLERY = [
-    { src: "assets/gallery/01_newyear_coin.jpg?v=4", cls: "g-sq", en: "The Official 67 Gold Medallion · Ethereum Crystal Dawn", zh: "官方 67 金币徽章 · 以太坊晨曦水晶" },
-    { src: "assets/gallery/02_times_square_67.jpg?v=4", cls: "g-wide", en: "New Year's Eve 2026 → 2027 · Global 67 Fireworks", zh: "2026 → 2027 跨年之夜 · 全球 67 金色烟花" },
-    { src: "assets/gallery/03_split_flap_2627.jpg?v=4", cls: "g-wide", en: "6 → 7 Mechanical Split-Flap Year Flip", zh: "6 → 7 机械翻页跨年时钟" },
-    { src: "assets/gallery/04_hand_gesture_gold.jpg?v=4", cls: "g-wide", en: "The Iconic 6-7 Gesture · Champagne Gold Confetti", zh: "标志性 6-7 手势 · 香槟金彩纸" },
-    { src: "assets/gallery/05_ethereum_crystal.jpg?v=4", cls: "g-wide", en: "Ethereum Crystal Prisms × $67 Gold Medallion", zh: "以太坊水晶棱镜 × $67 金币" },
-    { src: "assets/gallery/06_champagne_toast.jpg?v=4", cls: "g-wide", en: "2027 Dawn Champagne Toast", zh: "2027 晨曦香槟举杯" },
-    { src: "assets/gallery/07_gold_collector_card.jpg?v=4", cls: "g-wide", en: "67 Collector Pass · 2026 · 2027", zh: "67 典藏金卡 · 2026 · 2027" },
-    { src: "assets/gallery/08_firework_skyline.jpg?v=4", cls: "g-wide", en: "Sapphire Sky & Gold Fireworks Over 2027 Skyline", zh: "蓝宝石夜空与 2027 城市金色烟花" },
+  // Gallery — STRICTLY 8 original dark-gold artworks (ZERO logo, ZERO banner)
+  const artworks = [
+    { src: "assets/gallery/01_midnight_drop.jpg?v=5", en: "01 · Midnight 67 / 2027 Drop", zh: "01 · 午夜 67 / 2027 跨年盛典" },
+    { src: "assets/gallery/02_liquid_gold_67.jpg?v=5", en: "02 · Liquid Gold 6 & 7", zh: "02 · 液态流金 6 与 7" },
+    { src: "assets/gallery/03_alternating_palms.jpg?v=5", en: "03 · The Alternating Palms", zh: "03 · 经典交替手势" },
+    { src: "assets/gallery/04_obsidian_splitflap.jpg?v=5", en: "04 · Obsidian 2026 → 2027 Flip", zh: "04 · 黑曜石翻页 2026 → 2027" },
+    { src: "assets/gallery/05_ethereum_prism_vault.jpg?v=5", en: "05 · Ethereum Prism Vault", zh: "05 · 以太坊棱镜金库" },
+    { src: "assets/gallery/06_streetball_aura.jpg?v=5", en: "06 · 6'7\" Court Aura", zh: "06 · 6尺7寸球场光环" },
+    { src: "assets/gallery/07_champagne_embers.jpg?v=5", en: "07 · Midnight Champagne Toast", zh: "07 · 午夜香槟星火" },
+    { src: "assets/gallery/08_gold_soundwaves.jpg?v=5", en: "08 · The Beat Drop Ripples", zh: "08 · 节拍声波涟漪" },
   ];
 
-  function fill(tpl) { return (tpl || "#").replace("{ca}", encodeURIComponent(CA)); }
-
-  function toast(msg) {
-    var t = $("#toast"); if (!t) return;
-    t.textContent = msg; t.classList.add("show");
-    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  function buildRow(el, items) {
+    if (!el) return;
+    const doubled = [...items, ...items];
+    el.innerHTML = doubled.map((a, i) =>
+      '<div class="gal-item" data-idx="' + artworks.indexOf(a) + '">' +
+        '<img src="' + a.src + '" alt="' + a.en + '" loading="lazy" />' +
+        '<div class="gal-cap">' + (lang === "zh" ? a.zh : a.en) + '</div>' +
+      '</div>'
+    ).join("");
   }
 
-  function applyLang() {
-    var dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    $$("[data-i18n]").forEach(function (el) {
-      var k = el.getAttribute("data-i18n");
-      if (dict[k]) el.textContent = dict[k];
-    });
-    var lb = $("#langToggle"); if (lb) lb.textContent = lang === "zh" ? "EN" : "中文";
-    updateYearLore();
-    $$(".g-cap").forEach(function (c) {
-      var idx = Number(c.getAttribute("data-idx"));
-      if (GALLERY[idx]) c.textContent = lang === "zh" ? GALLERY[idx].zh : GALLERY[idx].en;
-    });
-  }
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCap = document.getElementById("lbCap");
+  document.addEventListener("click", (e) => {
+    const item = e.target.closest && e.target.closest(".gal-item");
+    if (item && lb && lbImg && lbCap) {
+      const a = artworks[Number(item.dataset.idx) || 0];
+      lbImg.src = a.src;
+      lbImg.alt = a.en;
+      lbCap.textContent = lang === "zh" ? a.zh : a.en;
+      lb.hidden = false;
+    }
+  });
+  const closeLb = () => { if (lb) lb.hidden = true; };
+  const lbClose = document.getElementById("lbClose");
+  if (lbClose) lbClose.addEventListener("click", closeLb);
+  if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 
-  function applyChain() {
-    var c = CHAINS[chain] || {};
-    $$(".buy-link").forEach(function (a) { a.href = PLACEHOLDER ? (CFG.xUrl || "#") : fill(c.buy); });
-    $$(".chart-link").forEach(function (a) { a.href = PLACEHOLDER ? (CFG.xUrl || "#") : fill(c.chart); });
-    $$(".x-link").forEach(function (a) { a.href = CFG.xUrl || "#"; if (!CFG.xUrl) a.style.display = "none"; });
-    $$(".tg-link").forEach(function (a) { a.href = CFG.telegramUrl || "#"; if (!CFG.telegramUrl) a.style.display = "none"; });
-    $$("[data-dex]").forEach(function (el) { el.textContent = c.dex ? " · " + c.dex : ""; });
-    $$("[data-dexname]").forEach(function (el) { el.textContent = c.dex || ""; });
-    var bt = $("#chainBadgeText"); if (bt) bt.textContent = (c.name || chain) + " · " + (c.label || chain);
-    var bd = $("#chainBadge"); if (bd) bd.dataset.chain = chain;
-    document.body.dataset.chain = chain;
-    $$("#chainSwitch button").forEach(function (b) { b.classList.toggle("active", b.dataset.chain === chain); });
-    var cv = $("#caValue"); if (cv) cv.textContent = CA;
-  }
+  // Interactive 2026 <-> 2027 Year Flip + Firework Burst
+  let is2027 = false;
+  const flapLast = document.getElementById("flapLast");
+  const flipCap = document.getElementById("flipCaption");
+  const flipBtn = document.getElementById("flipTriggerBtn");
+  const splitStage = document.getElementById("splitFlapBtn");
 
-  function buildChainSwitch() {
-    var sw = $("#chainSwitch"); if (!sw) return;
-    sw.innerHTML = "";
-    Object.keys(CHAINS).forEach(function (k) {
-      var b = document.createElement("button");
-      b.type = "button"; b.dataset.chain = k; b.textContent = CHAINS[k].label || k;
-      b.addEventListener("click", function () {
-        chain = k;
-        try { localStorage.setItem("67_chain_v3", k); } catch (e) {}
-        applyChain();
-        loadStats();
-      });
-      sw.appendChild(b);
-    });
+  function toggleYearFlip() {
+    is2027 = !is2027;
+    if (flapLast) {
+      flapLast.classList.remove("flipping");
+      void flapLast.offsetWidth;
+      flapLast.classList.add("flipping");
+      flapLast.textContent = is2027 ? "7" : "6";
+    }
+    updateFlipCopy();
+    spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 65);
+    setTimeout(() => spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 36), 140);
+    setTimeout(() => spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 36), 240);
   }
-
-  function copyCa() {
-    var msg = (I18N[lang] || I18N.en)[PLACEHOLDER ? "copied_soon" : "copied"];
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(CA).then(function () { toast(msg); }).catch(function () { toast(msg); });
+  function updateFlipCopy() {
+    if (!flipCap || !flipBtn) return;
+    if (lang === "zh") {
+      flipCap.textContent = is2027
+        ? "2027 — 全球同步翻入 7！SIIIIX SEVEEENNN! $67 闪耀以太坊新年。"
+        : "2026 — “67” 席卷全球屏幕、球衣与城市墙面的年份。";
+      flipBtn.textContent = is2027 ? "翻回 7 → 6 · 回顾 2026" : "翻转 6 → 7 · 开启 2027";
     } else {
-      toast(msg);
+      flipCap.textContent = is2027
+        ? "2027 — The whole planet flips into 7! SIIIIX SEVEEENNN! $67 ignites Ethereum."
+        : "2026 — The year \"67\" conquered every screen, jersey, and city wall.";
+      flipBtn.textContent = is2027 ? "Flip 7 → 6 · Rewind 2026" : "Flip 6 → 7 · Enter 2027";
     }
   }
+  if (flipBtn) flipBtn.addEventListener("click", toggleYearFlip);
+  if (splitStage) splitStage.addEventListener("click", toggleYearFlip);
 
-  /* ===== YEAR FLIP CLOCK ===== */
-  function updateYearLore() {
-    var d = I18N[lang] || I18N.en;
-    var is27 = activeYear === "2027";
-    var tag = $("#yfLoreTag"), title = $("#yfLoreTitle"), body = $("#yfLoreBody"), dig = $("#lastDigit");
-    if (tag) tag.textContent = is27 ? d.yf_27_tag : d.yf_26_tag;
-    if (title) title.textContent = is27 ? d.yf_27_title : d.yf_26_title;
-    if (body) body.textContent = is27 ? d.yf_27_body : d.yf_26_body;
-    if (dig) dig.textContent = is27 ? "7" : "6";
-    var t26 = $("#tab2026"), t27 = $("#tab2027");
-    if (t26) t26.classList.toggle("active", !is27);
-    if (t27) t27.classList.toggle("active", is27);
-  }
-
-  function setYear(yr) {
-    if (yr === activeYear) return;
-    activeYear = yr;
-    var lf = $("#lastFlap");
-    if (lf) {
-      lf.classList.remove("flipping");
-      void lf.offsetWidth;
-      lf.classList.add("flipping");
-    }
-    updateYearLore();
-  }
-
-  /* ===== 3D HERO TILT ===== */
-  function initHeroTilt() {
-    var card = $("#heroTilt");
-    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    card.addEventListener("mousemove", function (e) {
-      var r = card.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = "rotateY(" + (x * 12).toFixed(2) + "deg) rotateX(" + (-y * 12).toFixed(2) + "deg)";
+  // Cast cards burst + highlight
+  document.querySelectorAll(".cast-card").forEach(card => {
+    card.addEventListener("click", (e) => {
+      document.querySelectorAll(".cast-card").forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+      spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 42);
     });
-    card.addEventListener("mouseleave", function () {
-      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+
+  // Hero 3D mouse parallax + Scream badge burst
+  const coinHolo = document.getElementById("coinHolo");
+  const heroStage = document.getElementById("heroStage");
+  if (heroStage && coinHolo) {
+    heroStage.addEventListener("mousemove", (e) => {
+      const r = heroStage.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      coinHolo.style.transform = "rotateY(" + (nx * 14).toFixed(1) + "deg) rotateX(" + (-ny * 12).toFixed(1) + "deg)";
+    });
+    heroStage.addEventListener("mouseleave", () => { coinHolo.style.transform = "rotateY(0deg) rotateX(0deg)"; });
+  }
+  const screamBtn = document.getElementById("screamBtn");
+  if (screamBtn) {
+    screamBtn.addEventListener("click", (e) => {
+      spawnBurst(e.clientX || window.innerWidth * 0.7, e.clientY || window.innerHeight * 0.55, 55);
     });
   }
 
-  /* ===== SCROLL-REACTIVE COIN MOSAIC (ALWAYS VISIBLE!) ===== */
-  function initCoinMosaic() {
-    var canvas = $("#assembleCanvas");
-    var card = $("#assembleCard");
-    var pctEl = $("#mintPct");
-    if (!canvas || !card) return;
-    var ctx = canvas.getContext("2d");
-    var img = new Image();
-    img.src = "assets/coin.png?v=4";
-    var N = 5;
-    var seeds = [];
-    for (var i = 0; i < N * N; i++) {
-      var ang = (i * 2.39996) % (Math.PI * 2);
-      var rad = 28 + ((i * 19) % 36);
-      seeds.push({ dx: Math.cos(ang) * rad, dy: Math.sin(ang) * rad, rot: ((i % 2 === 0 ? 1 : -1) * (0.25 + (i % 5) * 0.08)) });
+  // EN / 中文 i18n
+  const I18N = {
+    zh: {
+      nav_story: "叙事", nav_cast: "角色", nav_flip: "2026 → 2027", nav_vault: "艺术馆", nav_buy: "购买指南", nav_cta: "购买 $67",
+      hero_title_1: "官方", hero_title_2: "币.",
+      hero_manifesto: "<strong>一个梗，一个词，一枚币。</strong> 席卷全球的去中心化文化浪潮——从校园少年到电竞战队再到职业运动员，遍布球衣、直播、贴纸与城市墙面。此刻 <strong>6 = 2026</strong> 翻入 <strong>7 = 2027</strong>，登陆以太坊。",
+      copy_btn: "复制", hero_buy: "购买 $67 · Uniswap",
+      stat_price: "价格", stat_mcap: "市值", stat_vol: "24小时成交额", stat_liq: "流动性",
+      nar_eye: "第一幕 · 文化信号解剖", nar_title: "为何 67 席卷了全世界。",
+      nar_sub: "始于魔性热梗，演变为全球通用的真实暗号——无论爱它还是恨它，很快你也会喊出 “SIIIIX SEVEEENNN!”",
+      ch1_tag: "2024年12月 · 声音起源", ch1_t: "节拍落下",
+      ch1_p: "费城说唱歌手 Skrilla 发布《Doot Doot (6 7)》（2024年12月首曝，2025年2月7日正式发行）。他刻意不赋予“6-7”固定含义，让它成为全网共创的开放符号。",
+      ch2_tag: "6尺7寸 · 球场文化", ch2_t: "球衣与高光剪辑",
+      ch2_p: "与6尺7寸 NBA 球星 LaMelo Ball 高光剪辑结合（超1020万播放），并由 Overtime Elite 球员 Taylen Kinney（“Mr. 6-7”）推向球场、电竞与直播间。",
+      ch3_tag: "2025 · 全球暗号", ch3_t: "年度热词",
+      ch3_p: "2025年3月 Maverick Trevillian（“67 Kid”）让交替手势爆红全网；Dictionary.com 将“6-7”评为 2025 年度词汇，官方 $67 链上社区由此诞生。",
+      ch4_tag: "2026 → 2027 · 宇宙历法", ch4_t: "午夜年份翻转",
+      ch4_p: "6 是 2026 年，7 是 2027 新年。2026年12月31日午夜，全世界将同步从 6 翻入 7——$67 正式登陆以太坊迎接新年。",
+      cast_eye: "第二幕 · 3D 动态角色阵容", cast_title: "67 宇宙角色。",
+      cast_sub: "点击任意角色触发流金星火爆发，点亮他们在 67 文化中的标志性身份。",
+      c1_role: "经典手势 · 全球暗号", c1_name: "街头潮玩 67",
+      c1_desc: "双手交替起伏，无需翻译。活跃在 TikTok 爆款视频、贴纸与城市墙面。",
+      c2_role: "6尺7寸 · 职业球星与球衣", c2_name: "球场传奇",
+      c2_desc: "源自 6尺7寸 篮球高光，一路蔓延至真实球衣、电竞舞台与职业赛场庆祝。",
+      c3_role: "以太坊 · 午夜节拍", c3_name: "午夜 DJ",
+      c3_desc: "将一切起点的节拍落点，混音推进 2026 → 2027 以太坊新年倒计时。",
+      flip_eye: "第三幕 · 6 = 2026 · 7 = 2027", flip_title: "午夜年份翻转碑。",
+      flip_sub: "点击黑曜石机械翻页钟，将 2026 翻入 2027 并点燃漫天流金烟花。",
+      vault_eye: "第四幕 · 67 艺术金库", vault_title: "黑曜石与流金典藏。",
+      vault_sub: "八幅专为 67 文化、以太坊与 2026→2027 跨年打造的原创暗黑流金作品，点击放大欣赏。",
+      buy_eye: "第五幕 · 以太坊主网", buy_title: "如何在以太坊加入 $67。",
+      st1_t: "准备以太坊钱包", st1_p: "安装 MetaMask 或 Rabby 钱包，并在以太坊主网存入 ETH。",
+      st2_t: "核对官方合约地址", st2_p: "上线后从本页面复制验证后的以太坊 CA（当前为 0xcomingsoon）。",
+      st3_t: "在 Uniswap 兑换", st3_p: "连接以太坊主网 Uniswap，粘贴合约地址即可用 ETH 兑换 $67。",
+      st4_t: "一起呐喊 SIIIIX SEVEEENNN!", st4_p: "加入 X、Discord、YouTube、TikTok、Instagram 与 GitHub 全球社区。",
+      comm_label: "官方 67 社区频道",
+      disclaimer: "$67（The Official 67 Coin）为社区文化迷因代币，无内在价值或财务回报预期，不构成投资建议。交易前请务必核对合约地址。",
+      mob_buy: "购买 $67", mob_copy: "复制 CA"
     }
-    function draw(progress) {
-      var w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-      if (!img.complete || !img.naturalWidth) return;
-      var p = Math.max(0.35, Math.min(1, progress)); // always at least 35% assembled, locks cleanly to 100%!
-      var ease = 1 - Math.pow(1 - p, 3);
-      var pad = 24, size = w - pad * 2, cell = size / N;
-      var sw = img.naturalWidth / N, sh = img.naturalHeight / N;
-      for (var r = 0; r < N; r++) {
-        for (var c = 0; c < N; c++) {
-          var s = seeds[r * N + c];
-          var tx = pad + c * cell + cell / 2 + s.dx * (1 - ease);
-          var ty = pad + r * cell + cell / 2 + s.dy * (1 - ease);
-          ctx.save();
-          ctx.translate(tx, ty);
-          ctx.rotate(s.rot * (1 - ease));
-          ctx.drawImage(img, c * sw, r * sh, sw, sh, -cell / 2, -cell / 2, cell + 0.6, cell + 0.6);
-          ctx.restore();
-        }
-      }
-      if (pctEl) pctEl.textContent = Math.round(ease * 100) + "%";
-    }
-    function onScroll() {
-      var rect = card.getBoundingClientRect();
-      var vh = window.innerHeight || 900;
-      var prog = 1 - Math.abs((rect.top + rect.height * 0.5) - vh * 0.55) / (vh * 0.85);
-      draw(Math.max(0.45, Math.min(1, prog + 0.35)));
-    }
-    img.onload = function () { draw(1); onScroll(); };
-    window.addEventListener("scroll", onScroll, { passive: true });
+  };
+  const EN_DEFAULTS = {};
+  document.querySelectorAll("[data-i18n]").forEach(el => { EN_DEFAULTS[el.dataset.i18n] = el.innerHTML; });
+
+  let lang = "en";
+  const langBtn = document.getElementById("langToggle");
+  function applyLang(next) {
+    lang = next;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      el.innerHTML = lang === "zh" ? (I18N.zh[k] || EN_DEFAULTS[k]) : EN_DEFAULTS[k];
+    });
+    if (langBtn) langBtn.textContent = lang === "zh" ? "EN" : "中文";
+    updateFlipCopy();
+    buildRow(document.getElementById("marqueeRow1"), artworks.slice(0, 4));
+    buildRow(document.getElementById("marqueeRow2"), artworks.slice(4, 8));
+  }
+  if (langBtn) langBtn.addEventListener("click", () => applyLang(lang === "en" ? "zh" : "en"));
+  applyLang("en");
+
+  // Live DexScreener stats (stays "--" while CA is 0xcomingsoon)
+  if (ca && ca !== "0xcomingsoon" && ca.startsWith("0x")) {
+    fetch("https://api.dexscreener.com/latest/dex/tokens/" + encodeURIComponent(ca))
+      .then(r => r.json())
+      .then(d => {
+        const p = d && d.pairs && d.pairs[0];
+        if (!p) return;
+        const fmt = (n) => n ? "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }) : "--";
+        document.getElementById("statPrice").textContent = p.priceUsd ? "$" + p.priceUsd : "--";
+        document.getElementById("statMcap").textContent = fmt(p.marketCap || p.fdv);
+        document.getElementById("statVol").textContent = fmt(p.volume && p.volume.h24);
+        document.getElementById("statLiq").textContent = fmt(p.liquidity && p.liquidity.usd);
+      }).catch(() => {});
   }
 
-  /* ===== TWO-ROW GALLERY + LIGHTBOX ===== */
-  var lbIdx = 0;
-  function openLightbox(idx) {
-    lbIdx = (idx + GALLERY.length) % GALLERY.length;
-    var item = GALLERY[lbIdx];
-    $("#lbImg").src = item.src;
-    $("#lbImg").alt = lang === "zh" ? item.zh : item.en;
-    $("#lbCap").textContent = lang === "zh" ? item.zh : item.en;
-    $("#lightbox").classList.add("open");
-    $("#lightbox").setAttribute("aria-hidden", "false");
+  // Obsidian Gold Ember + Click Firework Canvas (100% 67-native gold sparks, zero unrelated shapes)
+  const canvas = document.getElementById("emberCanvas");
+  const ctx = canvas && canvas.getContext("2d");
+  let W = 0, H = 0;
+  const embers = [];
+  const bursts = [];
+  function resize() {
+    if (!canvas) return;
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
   }
-  function closeLightbox() {
-    $("#lightbox").classList.remove("open");
-    $("#lightbox").setAttribute("aria-hidden", "true");
+  window.addEventListener("resize", resize);
+  resize();
+
+  for (let i = 0; i < 55; i++) {
+    embers.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.5,
+      vx: (Math.random() - 0.5) * 0.25, vy: -(Math.random() * 0.35 + 0.12),
+      a: Math.random() * 0.55 + 0.15,
+      eth: i % 9 === 0
+    });
   }
 
-  function buildGallery() {
-    var top = $("#marqueeTop"), bot = $("#marqueeBottom");
-    if (!top || !bot) return;
-    var topItems = [0, 1, 2, 3];
-    var botItems = [4, 5, 6, 7];
-    function renderRow(el, indices) {
-      var doubled = indices.concat(indices);
-      el.innerHTML = "";
-      doubled.forEach(function (idx) {
-        var g = GALLERY[idx];
-        var d = document.createElement("div");
-        d.className = "g-item " + g.cls;
-        d.innerHTML = '<img src="' + g.src + '" alt="' + g.en.replace(/"/g, "&quot;") + '" loading="eager" />' +
-                      '<span class="g-cap" data-idx="' + idx + '">' + (lang === "zh" ? g.zh : g.en) + '</span>';
-        d.addEventListener("click", function () { openLightbox(idx); });
-        el.appendChild(d);
+  function spawnBurst(x, y, count) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = Math.random() * 5.2 + 1.4;
+      bursts.push({
+        x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
+        life: 1, decay: Math.random() * 0.02 + 0.015,
+        r: Math.random() * 2.2 + 1, eth: i % 7 === 0
       });
     }
-    renderRow(top, topItems);
-    renderRow(bot, botItems);
   }
 
-  /* ===== LIVE DEXSCREENER STATS ===== */
-  function fmtUsd(n) {
-    if (n == null || isNaN(n)) return "--";
-    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
-    if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
-    if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
-    if (n >= 1) return "$" + n.toFixed(2);
-    return "$" + n.toPrecision(4);
-  }
-  function loadStats() {
-    var ids = ["stPrice", "stMc", "stVol", "stLiq"];
-    if (PLACEHOLDER) {
-      ids.forEach(function (id) { var el = $("#" + id); if (el) el.textContent = "--"; });
-      return;
+  function tick() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const e of embers) {
+      e.x += e.vx; e.y += e.vy;
+      if (e.y < -10) { e.y = H + 10; e.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+      ctx.fillStyle = e.eth ? "rgba(150,171,255," + e.a + ")" : "rgba(255,214,107," + e.a + ")";
+      ctx.fill();
     }
-    fetch("https://api.dexscreener.com/latest/dex/tokens/" + encodeURIComponent(CA))
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        var pairs = (data && data.pairs) || [];
-        var cid = CHAIN_IDS[chain];
-        var p = pairs.find(function (x) { return x.chainId === cid; }) || pairs[0];
-        if (!p) return;
-        $("#stPrice").textContent = fmtUsd(Number(p.priceUsd));
-        $("#stMc").textContent = fmtUsd(Number(p.marketCap || p.fdv));
-        $("#stVol").textContent = fmtUsd(Number(p.volume && p.volume.h24));
-        $("#stLiq").textContent = fmtUsd(Number(p.liquidity && p.liquidity.usd));
-      })
-      .catch(function () {});
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.08; b.life -= b.decay;
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+      ctx.fillStyle = b.eth ? "rgba(150,171,255," + b.life + ")" : "rgba(255,224,130," + b.life + ")";
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
   }
-
-  /* ===== INIT ===== */
-  buildChainSwitch();
-  buildGallery();
-  applyChain();
-  applyLang();
-  initHeroTilt();
-  initCoinMosaic();
-  loadStats();
-
-  $("#copyCa") && $("#copyCa").addEventListener("click", copyCa);
-  $("#copyCa2") && $("#copyCa2").addEventListener("click", copyCa);
-  $("#copyCaMob") && $("#copyCaMob").addEventListener("click", copyCa);
-  $("#langToggle") && $("#langToggle").addEventListener("click", function () {
-    lang = lang === "en" ? "zh" : "en";
-    try { localStorage.setItem("67_lang_v3", lang); } catch (e) {}
-    applyLang();
-  });
-
-  $("#tab2026") && $("#tab2026").addEventListener("click", function () { setYear("2026"); });
-  $("#tab2027") && $("#tab2027").addEventListener("click", function () { setYear("2027"); });
-  $("#flipBtn") && $("#flipBtn").addEventListener("click", function () { setYear(activeYear === "2027" ? "2026" : "2027"); });
-  $("#splitClock") && $("#splitClock").addEventListener("click", function () { setYear(activeYear === "2027" ? "2026" : "2027"); });
-  $("#splitClock") && $("#splitClock").addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setYear(activeYear === "2027" ? "2026" : "2027"); }
-  });
-
-  $("#lbClose") && $("#lbClose").addEventListener("click", closeLightbox);
-  $("#lbPrev") && $("#lbPrev").addEventListener("click", function () { openLightbox(lbIdx - 1); });
-  $("#lbNext") && $("#lbNext").addEventListener("click", function () { openLightbox(lbIdx + 1); });
-  $("#lightbox") && $("#lightbox").addEventListener("click", function (e) { if (e.target === this) closeLightbox(); });
-  document.addEventListener("keydown", function (e) {
-    if (!$("#lightbox").classList.contains("open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") openLightbox(lbIdx - 1);
-    if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
-  });
+  tick();
 })();

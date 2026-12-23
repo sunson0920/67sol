@@ -1,347 +1,334 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>The Official 67 Coin · $67 — 2026 → 2027</title>
-  <meta name="description" content="The Official 67 Coin ($67). 6 is 2026, 7 is New Year 2027. A global meme, gesture, and signal bridging the old year into the next on Ethereum." />
-  <meta property="og:title" content="The Official 67 Coin · $67 — 2026 → 2027" />
-  <meta property="og:description" content="6 = 2026 · 7 = 2027. The global 67 phenomenon on-chain." />
-  <meta property="og:image" content="assets/banner.png" />
-  <meta name="twitter:image" content="assets/banner.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Official 67 Coin ($67) — #67to67Billion · Ethereum</title>
+  <meta name="description" content="67: #67to67Billion. A Meme. A Word. A Coin. 6 = 2026, 7 = 2027. A decentralized movement taking over the world, arriving on Ethereum." />
+  <meta property="og:title" content="The Official 67 Coin ($67) — #67to67Billion" />
+  <meta property="og:description" content="A Meme. A Word. A Coin. 6 = 2026 → 7 = 2027. SIIIIX SEVEEENNN! Arriving on Ethereum." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://67sol.vercel.app/assets/banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=4" />
+  <meta name="twitter:image" content="https://67sol.vercel.app/assets/banner.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
-  <!-- NAV -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <header class="nav-wrap">
+    <nav class="nav-pill" aria-label="Primary">
       <a class="brand" href="#top">
-        <img src="assets/coin.png?v=4" alt="67 Coin" width="34" height="34" />
-        <span>OFFICIAL <b>67</b> COIN</span>
+        <img src="assets/logo.png?v=5" alt="$67" class="brand-logo" />
+        <span class="brand-name">67</span>
       </a>
-      <nav class="nav-links" aria-label="Main">
+      <div class="nav-links">
+        <a href="#narrative" data-i18n="nav_story">Story</a>
+        <a href="#cast" data-i18n="nav_cast">Cast</a>
         <a href="#yearflip" data-i18n="nav_flip">2026 → 2027</a>
-        <a href="#story" data-i18n="nav_story">Story</a>
-        <a href="#meme" data-i18n="nav_meme">The Meme</a>
-        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+        <a href="#vault" data-i18n="nav_vault">Vault</a>
         <a href="#buy" data-i18n="nav_buy">How to Buy</a>
-      </nav>
-      <div class="nav-right">
-        <button class="lang" id="langToggle" type="button" aria-label="Switch language">中文</button>
-        <a class="btn btn-gold btn-sm buy-link" href="#" target="_blank" rel="noopener" data-i18n="buy">Buy $67</a>
       </div>
-    </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-ghost" type="button">中文</button>
+        <a id="navBuyBtn" class="btn-gold" href="#buy" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">Buy $67</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO STAGE -->
     <section class="hero">
-      <div class="hero-ambient" aria-hidden="true"></div>
-      <div class="hero-grid">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="float-num float-6">6</span>
+        <span class="float-num float-7">7</span>
+        <div class="eth-prism-glow"></div>
+      </div>
+
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow-row">
-            <span class="chain-badge" id="chainBadge">
-              <span class="eth-diamond" aria-hidden="true">
-                <svg viewBox="0 0 256 417" width="11" height="18"><path fill="#4E67D6" d="M127.9 0 125 9.5v275.7l2.9 2.9 127.9-75.6z"/><path fill="#627EEA" d="M127.9 0 0 212.5l127.9 75.6V154.2z"/><path fill="#4E67D6" d="m127.9 312.2-1.6 2v98.6l1.6 4.7L256 236.6z"/><path fill="#7A94F5" d="M127.9 417.5V312.2L0 236.6z"/><path fill="#3348B5" d="m127.9 288.1 127.9-75.6-127.9-58.3z"/><path fill="#627EEA" d="M0 212.5 127.9 288.1V154.2z"/></svg>
-              </span>
-              <span id="chainBadgeText">Ethereum · ETH</span>
-            </span>
-            <span class="year-pill"><span class="dot"></span><span data-i18n="eyebrow">6 = 2026 · 7 = 2027 · Est. 2025</span></span>
+          <div class="pill-row">
+            <span class="eth-pill"><span class="eth-diamond">◆</span> ETHEREUM · ETH</span>
+            <span class="gold-tag">#67to67Billion</span>
           </div>
 
           <h1 class="hero-title">
-            <span data-i18n="hero_small">The Official</span>
-            <span class="seesaw"><span class="num6">6</span><span class="num7">7</span></span>
-            <span class="coinword" data-i18n="hero_coin">Coin</span>.
+            <span data-i18n="hero_title_1">The Official</span><br />
+            <span class="gold-shimmer">67</span> <span data-i18n="hero_title_2">Coin.</span>
           </h1>
-          <p class="hero-hash">
-            <span class="hash-year">2026 → 2027</span>
-            <span class="hash-sep">·</span>
-            <span class="hash-tag">#67to67Billion</span>
-          </p>
-          <p class="hero-sub" data-i18n="hero_sub">6 is 2026. 7 is New Year 2027. A global meme, gesture, and signal bridging the old year into the next — now on-chain.</p>
 
-          <div class="hero-cta">
-            <a class="btn btn-gold buy-link" href="#" target="_blank" rel="noopener"><span data-i18n="buy">Buy $67</span><span class="buy-dex" data-dex> · Uniswap</span></a>
-            <a class="btn btn-eth x-link" href="#" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.3 8.3L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.5 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.1 3.9H5.2L17.7 20z"/></svg>
-              <span data-i18n="follow">Follow on X</span>
-            </a>
-            <a class="btn btn-eth tg-link" href="#" target="_blank" rel="noopener">Telegram</a>
-          </div>
+          <p class="hero-manifesto" data-i18n="hero_manifesto">
+            <strong>A Meme. A Word. A Coin.</strong> A decentralized movement taking over the world — from kids, to esports teams, to pro athletes. On jerseys, streams, stickers, and city walls. Now <strong>6 = 2026</strong> flips into <strong>7 = 2027</strong> on Ethereum.
+          </p>
 
           <div class="ca-card">
-            <div class="ca-row">
-              <span class="ca-label">CA</span>
-              <code class="ca-value" id="caValue">0xcomingsoon</code>
-              <button class="btn btn-gold btn-sm" id="copyCa" type="button" data-i18n="copy">Copy</button>
-            </div>
+            <span class="ca-label">CA</span>
+            <code id="caValue" class="ca-value">0xcomingsoon</code>
+            <button id="copyCaBtn" class="btn-copy" type="button" data-i18n="copy_btn">Copy</button>
+          </div>
+
+          <div class="hero-ctas">
+            <a id="heroBuyBtn" class="btn-gold btn-lg" href="#" target="_blank" rel="noopener noreferrer" data-i18n="hero_buy">Buy $67 · Uniswap</a>
+            <a id="heroChartBtn" class="btn-outline btn-lg" href="#" target="_blank" rel="noopener noreferrer">DexScreener</a>
+            <a id="heroScanBtn" class="btn-outline btn-lg" href="#" target="_blank" rel="noopener noreferrer">Etherscan</a>
           </div>
         </div>
 
-        <div class="hero-stage">
-          <div class="tilt-card" id="heroTilt">
-            <div class="video-frame">
-              <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero_67_poster.jpg?v=4">
-                <source src="assets/video/hero_67_loop.webm?v=4" type="video/webm" />
-                <source src="assets/video/hero_67_loop.mp4?v=4" type="video/mp4" />
-              </video>
-              <div class="video-badge">
-                <span class="live-dot"></span>
-                <span data-i18n="hero_badge">3D COIN · 2026 → 2027</span>
-              </div>
-            </div>
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-ring stage-ring-outer"></div>
+          <div class="stage-ring stage-ring-inner"></div>
+          <div class="coin-holo" id="coinHolo">
+            <video class="blend-video hero-coin-vid" autoplay loop muted playsinline preload="auto" poster="assets/video/hero_coin_poster.jpg?v=5">
+              <source src="assets/video/hero_coin_black.mp4?v=5" type="video/mp4" />
+            </video>
+          </div>
+          <div class="hero-peek hero-peek-left" title="The Gesture">
+            <video class="blend-video" autoplay loop muted playsinline preload="auto" poster="assets/video/char_hype_poster.jpg?v=5">
+              <source src="assets/video/char_hype.mp4?v=5" type="video/mp4" />
+            </video>
+          </div>
+          <div class="hero-peek hero-peek-right" title="Court 6'7&quot;">
+            <video class="blend-video" autoplay loop muted playsinline preload="auto" poster="assets/video/char_baller_poster.jpg?v=5">
+              <source src="assets/video/char_baller.mp4?v=5" type="video/mp4" />
+            </video>
+          </div>
+          <div class="scream-badge" id="screamBtn" role="button" tabindex="0">
+            <span class="pulse-dot"></span>
+            <span>"SIIIIX SEVEEENNN!"</span>
           </div>
         </div>
       </div>
 
-      
-      <!-- LIVE STATS STRIP -->
-      <div class="stats" id="stats">
-        <div class="stat"><span class="stat-k" data-i18n="s_price">Price</span><span class="stat-v" id="stPrice">--</span></div>
-        <div class="stat"><span class="stat-k" data-i18n="s_mc">Market Cap</span><span class="stat-v" id="stMc">--</span></div>
-        <div class="stat"><span class="stat-k" data-i18n="s_vol">24h Volume</span><span class="stat-v" id="stVol">--</span></div>
-        <div class="stat"><span class="stat-k" data-i18n="s_liq">Liquidity</span><span class="stat-v" id="stLiq">--</span></div>
-        <a class="stat stat-link chart-link" href="#" target="_blank" rel="noopener">
-          <span class="stat-k" data-i18n="s_chart">Chart</span>
-          <span class="stat-v">DexScreener ↗</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- CHAPTER 01: 6 -> 7 THE YEAR FLIP (ROYAL ETHEREUM SAPPHIRE BAND) -->
-    <section class="yearflip" id="yearflip">
-      <div class="wrap">
-        <div class="yf-head">
-          <div>
-            <span class="chap chap-light">01 · NEW YEAR SIGNAL</span>
-            <h2 class="sec-h sec-h-light" data-i18n="yf_h">6 → 7: The Year Flip.</h2>
-            <p class="yf-lead" data-i18n="yf_lead">6 is the 6 of 2026. 7 is the 7 of New Year 2027. Every midnight countdown from '26 into '27 is literally 6 becoming 7.</p>
+      <!-- LIVE STATS STRIP (NO BOXED BANNER ABOVE) -->
+      <div class="container">
+        <div class="stats-bar" aria-label="Live market stats">
+          <div class="stat-cell">
+            <span class="stat-k" data-i18n="stat_price">Price</span>
+            <span class="stat-v" id="statPrice">--</span>
           </div>
-          <div class="yf-controls" role="tablist" aria-label="Year Flip">
-            <button class="yf-tab" type="button" data-year="2026" id="tab2026">6 · 2026</button>
-            <button class="yf-tab active" type="button" data-year="2027" id="tab2027">7 · 2027</button>
+          <div class="stat-cell">
+            <span class="stat-k" data-i18n="stat_mcap">Market Cap</span>
+            <span class="stat-v" id="statMcap">--</span>
           </div>
-        </div>
-
-        <div class="yf-grid">
-          <div class="yf-clock-panel">
-            <div class="split-clock" id="splitClock" title="Click to flip 2026 / 2027" tabindex="0" role="button" aria-label="Flip between 2026 and 2027">
-              <div class="flap"><span class="flap-num">2</span></div>
-              <div class="flap"><span class="flap-num">0</span></div>
-              <div class="flap"><span class="flap-num">2</span></div>
-              <div class="flap flap-gold" id="lastFlap"><span class="flap-num" id="lastDigit">7</span></div>
-            </div>
-
-            <div class="yf-lore" id="yfLore">
-              <div class="yf-lore-tag" id="yfLoreTag" data-i18n="yf_27_tag">7 = NEW YEAR 2027</div>
-              <h3 id="yfLoreTitle" data-i18n="yf_27_title">Crossing into 2027 on-chain</h3>
-              <p id="yfLoreBody" data-i18n="yf_27_body">When the clock strikes midnight, 2026 becomes 2027 — 6 becomes 7. The gesture that defined 2026 steps into the New Year as a luminous Ethereum community coin.</p>
-            </div>
-
-            <div class="yf-actions">
-              <button class="btn btn-gold btn-sm" id="flipBtn" type="button" data-i18n="yf_btn">Flip 2026 ↔ 2027</button>
-              <span class="yf-hint" data-i18n="yf_hint">Click the clock or tabs to switch chapter</span>
-            </div>
+          <div class="stat-cell">
+            <span class="stat-k" data-i18n="stat_vol">24h Volume</span>
+            <span class="stat-v" id="statVol">--</span>
           </div>
-
-          <div class="yf-video-panel">
-            <div class="yf-video-frame">
-              <video id="nyVideo" class="ny-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/newyear_2627_poster.jpg?v=4">
-                <source src="assets/video/newyear_2627_loop.webm?v=4" type="video/webm" />
-                <source src="assets/video/newyear_2627_loop.mp4?v=4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="yf-video-cap">
-              <span class="cap-dot"></span>
-              <span data-i18n="yf_vcap">New Year's Eve 2026 → 2027 · Global 67 Fireworks Celebration</span>
-            </div>
+          <div class="stat-cell">
+            <span class="stat-k" data-i18n="stat_liq">Liquidity</span>
+            <span class="stat-v" id="statLiq">--</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 02: STORY / NARRATIVE -->
-    <section class="story" id="story">
-      <div class="wrap story-grid">
-        <div class="story-sticky">
-          <span class="chap">02</span>
-          <h2 class="sec-h" data-i18n="st_h">The meme came first.</h2>
-          <p class="story-quote" data-i18n="st_q">The movement came first. Now 6 (2026) turns into 7 (2027), and the signal lives on-chain.</p>
+    <!-- ACT I: DEEP NARRATIVE -->
+    <section id="narrative" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="nar_eye">ACT I · ANATOMY OF A SIGNAL</span>
+          <h2 class="sec-title" data-i18n="nar_title">Why 67 Took Over the Planet.</h2>
+          <p class="sec-sub" data-i18n="nar_sub">What started as a brain rot phenomenon turned into a worldwide signal people actually use — from kids, to esports teams, and even pro athletes.</p>
         </div>
 
-        <div class="story-cards">
-          <article class="card card-accent">
-            <h3 data-i18n="st0_h">6 = 2026 · 7 = 2027</h3>
-            <p data-i18n="st0_p">Two digits carry double meaning: the iconic 6-7 hand sign and the exact turn of the calendar from 2026 into New Year 2027. One ticker captures the entire midnight crossover.</p>
+        <div class="chapters-grid">
+          <article class="chapter-card tilt-card">
+            <span class="chapter-bg-num">01</span>
+            <div class="chapter-tag" data-i18n="ch1_tag">DEC 2024 · THE SOUND</div>
+            <h3 data-i18n="ch1_t">The Beat Drop</h3>
+            <p data-i18n="ch1_p">Philadelphia rapper Skrilla dropped "Doot Doot (6 7)" (unofficially Dec 2024; Priority Records Feb 7, 2025). He never gave "6-7" a fixed meaning — making it an open vessel for the internet.</p>
+            <a class="src-link" href="https://en.wikipedia.org/wiki/Doot_Doot_(6_7)" target="_blank" rel="noopener noreferrer">Source: Wikipedia ↗</a>
           </article>
 
-          <article class="card">
-            <h3 data-i18n="st1_h">A gesture everyone knows</h3>
-            <p data-i18n="st1_p">The Official 67 Coin ($67) is the tokenized form of the global 67 phenomenon: a meme, a gesture, and a signal. The 6 7 hand gesture and emote shows up everywhere, from schools and gaming communities to professional sports and mainstream social media.</p>
-            <a class="src" href="https://67coin.com/whitepaper" target="_blank" rel="noopener" data-i18n="src_wp">Source: Official whitepaper ↗</a>
+          <article class="chapter-card tilt-card">
+            <span class="chapter-bg-num">02</span>
+            <div class="chapter-tag" data-i18n="ch2_tag">6'7" · THE COURT</div>
+            <h3 data-i18n="ch2_t">Jerseys &amp; Highlights</h3>
+            <p data-i18n="ch2_p">Spliced onto 6'7" NBA star LaMelo Ball's highlight reel (10.2M+ views) and carried by Overtime Elite's Taylen Kinney ("Mr. 6-7"), the signal exploded across basketball, esports, and live streams.</p>
+            <a class="src-link" href="https://www.usatoday.com/story/entertainment/internet-culture/2026/12/01/67-meme-anniversary-internet-trend-gen-alpha-gen-z-tiktok-memes/93031853007/" target="_blank" rel="noopener noreferrer">Source: USA Today ↗</a>
           </article>
 
-          <article class="card">
-            <h3 data-i18n="st2_h">Word of the Year</h3>
-            <p data-i18n="st2_p">"67" was named Word of the Year for 2025 by Dictionary.com and meme of the year by KnowYourMeme. It has been mentioned by world leaders and by top creators like MrBeast and iShowSpeed.</p>
-            <a class="src" href="https://67coin.com/whitepaper" target="_blank" rel="noopener" data-i18n="src_wp">Source: Official whitepaper ↗</a>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="st3_h">The original launch</h3>
-            <p data-i18n="st3_p">$67 originally launched on pump.fun on Solana on September 8, 2025. Mint and freeze authority were revoked, the creator holds 0%, and the community grew to tens of thousands of holders before expanding to Ethereum.</p>
+          <article class="chapter-card tilt-card">
+            <span class="chapter-bg-num">03</span>
+            <div class="chapter-tag" data-i18n="ch3_tag">2025 · THE SIGNAL</div>
+            <h3 data-i18n="ch3_t">Word of the Year</h3>
+            <p data-i18n="ch3_p">In March 2025, Maverick Trevillian ("the 67 Kid") cemented the alternating palms juggle. Dictionary.com named "6-7" its 2025 Word of the Year, and The Official 67 Coin launched on-chain (originally Solana).</p>
             <div class="src-row">
-              <a class="src" href="https://dexscreener.com/solana/9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump" target="_blank" rel="noopener">Source: DexScreener ↗</a>
-              <a class="src" href="https://67coin.com/coin" target="_blank" rel="noopener" data-i18n="src_oc">Source: 67coin.com ↗</a>
+              <a class="src-link" href="https://en.wikipedia.org/wiki/6-7" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>
+              <a class="src-link" href="https://www.cbc.ca/news/entertainment/dictionary-2025-word-of-the-year-67-9.6960495" target="_blank" rel="noopener noreferrer">CBC News ↗</a>
+            </div>
+          </article>
+
+          <article class="chapter-card tilt-card chapter-gold">
+            <span class="chapter-bg-num">67</span>
+            <div class="chapter-tag" data-i18n="ch4_tag">2026 → 2027 · THE FLIP</div>
+            <h3 data-i18n="ch4_t">The Cosmic Calendar</h3>
+            <p data-i18n="ch4_p">6 is 2026. 7 is New Year 2027. At midnight Dec 31, 2026, the entire world flips from 6 into 7 simultaneously — and $67 expands onto Ethereum for the global countdown.</p>
+            <a class="src-link" href="https://67coin.com" target="_blank" rel="noopener noreferrer">67coin.com ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: LIVING 3D CHARACTER ENSEMBLE -->
+    <section id="cast" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="cast_eye">ACT II · LIVING 3D CAST</span>
+          <h2 class="sec-title" data-i18n="cast_title">The Characters of 67.</h2>
+          <p class="sec-sub" data-i18n="cast_sub">Click any character to fire a liquid-gold burst and spotlight their role in the 67 movement.</p>
+        </div>
+
+        <div class="cast-grid">
+          <article class="cast-card tilt-card" data-role="gesture">
+            <div class="cast-stage">
+              <video class="blend-video cast-vid" autoplay loop muted playsinline preload="metadata" poster="assets/video/char_hype_poster.jpg?v=5">
+                <source src="assets/video/char_hype.mp4?v=5" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cast-meta">
+              <span class="cast-role" data-i18n="c1_role">THE GESTURE · VIRAL SIGNAL</span>
+              <h3 data-i18n="c1_name">Hype 67</h3>
+              <p data-i18n="c1_desc">Two alternating palms, zero translation needed. Seen on TikTok feeds, stickers, and city walls worldwide.</p>
+            </div>
+          </article>
+
+          <article class="cast-card tilt-card" data-role="court">
+            <div class="cast-stage">
+              <video class="blend-video cast-vid" autoplay loop muted playsinline preload="metadata" poster="assets/video/char_baller_poster.jpg?v=5">
+                <source src="assets/video/char_baller.mp4?v=5" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cast-meta">
+              <span class="cast-role" data-i18n="c2_role">6'7" · PRO ATHLETES &amp; JERSEYS</span>
+              <h3 data-i18n="c2_name">Court Legend</h3>
+              <p data-i18n="c2_desc">Born from 6'7" highlight edits and carried onto real jerseys, esports stages, and pro celebrations.</p>
+            </div>
+          </article>
+
+          <article class="cast-card tilt-card" data-role="drop">
+            <div class="cast-stage">
+              <video class="blend-video cast-vid" autoplay loop muted playsinline preload="metadata" poster="assets/video/char_dj_poster.jpg?v=5">
+                <source src="assets/video/char_dj.mp4?v=5" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cast-meta">
+              <span class="cast-role" data-i18n="c3_role">ETHEREUM · MIDNIGHT DROP</span>
+              <h3 data-i18n="c3_name">Midnight DJ</h3>
+              <p data-i18n="c3_desc">Spinning the beat drop that started it all into the 2026 → 2027 New Year countdown on Ethereum.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 03: THE MEME HIGHLIGHTS + SCROLL-ASSEMBLE COIN -->
-    <section class="meme" id="meme">
-      <div class="wrap">
-        <span class="chap">03</span>
-        <h2 class="sec-h" data-i18n="mm_h">Why the internet can't stop saying it</h2>
+    <!-- ACT III: 2026 -> 2027 MIDNIGHT DROP MONUMENT -->
+    <section id="yearflip" class="yearflip-section">
+      <video class="yearflip-bg" autoplay loop muted playsinline preload="metadata" poster="assets/video/newyear_obsidian_poster.jpg?v=5">
+        <source src="assets/video/newyear_obsidian.mp4?v=5" type="video/mp4" />
+      </video>
+      <div class="yearflip-scrim"></div>
+      <div class="container yearflip-inner">
+        <span class="eyebrow" data-i18n="flip_eye">ACT III · 6 = 2026 · 7 = 2027</span>
+        <h2 class="sec-title" data-i18n="flip_title">The Midnight Year Flip.</h2>
+        <p class="sec-sub" data-i18n="flip_sub">Tap the obsidian split-flap monument to flip 2026 into 2027 and ignite the golden fireworks.</p>
 
-        <div class="bento">
-          <div class="b-card b-tall">
-            <div class="b-big"><span class="num6">6</span><span class="num7">7</span></div>
-            <h3 data-i18n="mm1_h">The 6 7 hand sign</h3>
-            <p data-i18n="mm1_p">Two palms up, weighing back and forth. One motion, understood in every language — and now the signature countdown wave into 2027.</p>
-          </div>
-
-          <div class="b-card">
-            <div class="b-num b-blue">2026 → 2027</div>
-            <h3 data-i18n="mm4_h">Two years, one ticker</h3>
-            <p data-i18n="mm4_p">6 closes 2026. 7 opens 2027. Built for the New Year crossover.</p>
-          </div>
-
-          <div class="b-card b-gold">
-            <div class="b-num">67B</div>
-            <h3>#67 TO 67 BILLION</h3>
-            <p data-i18n="mm3_p">The rallying cry engraved on the gold rim of the coin itself.</p>
-          </div>
-
-          <div class="b-card">
-            <div class="b-num b-amber">2025</div>
-            <h3 data-i18n="mm2_h">Word of the Year</h3>
-            <p data-i18n="mm2_p">Dictionary.com's Word of the Year &amp; KnowYourMeme's Meme of the Year.</p>
-          </div>
-
-          <div class="b-card b-mint" id="assembleCard">
-            <div class="mint-head">
-              <span class="mint-k" data-i18n="mint_k">SCROLL-REACTIVE COIN MINT</span>
-              <span class="mint-pct" id="mintPct">100%</span>
-            </div>
-            <div class="mint-stage">
-              <canvas id="assembleCanvas" width="320" height="320" aria-label="67 coin tile mosaic"></canvas>
-            </div>
-            <p class="mint-sub" data-i18n="mint_sub">Tiles lock cleanly into the golden 67 medallion as you scroll past.</p>
-          </div>
+        <div class="splitflap-stage" id="splitFlapBtn" role="button" tabindex="0" aria-label="Flip year between 2026 and 2027">
+          <div class="flap-digit">2</div>
+          <div class="flap-digit">0</div>
+          <div class="flap-digit">2</div>
+          <div class="flap-digit flap-active" id="flapLast">6</div>
         </div>
+
+        <p class="flip-caption" id="flipCaption" data-i18n="flip_cap_6">2026 — The year "67" conquered every screen, jersey, and city wall.</p>
+        <button id="flipTriggerBtn" class="btn-gold btn-lg" type="button" data-i18n="flip_btn">Flip 6 → 7 · Enter 2027</button>
       </div>
     </section>
 
-    <!-- CHAPTER 04: TWO-ROW AUTO-SCROLLING GALLERY + LIGHTBOX -->
-    <section class="gallery" id="gallery">
-      <div class="wrap">
-        <span class="chap">04</span>
-        <div class="gal-head">
-          <div>
-            <h2 class="sec-h" data-i18n="gal_h">The 67 × 2027 Archive</h2>
-            <p class="gal-sub" data-i18n="gal_sub">Original Ethereum Crystal Dawn &amp; New Year 2027 artworks. Hover to pause, click any piece to inspect full screen.</p>
-          </div>
+    <!-- ACT IV: TWO-ROW AUTO-SCROLLING GALLERY (8 ORIGINAL DARK-GOLD ARTWORKS ONLY — ZERO LOGO/BANNER) -->
+    <section id="vault" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="vault_eye">ACT IV · THE 67 VAULT</span>
+          <h2 class="sec-title" data-i18n="vault_title">Obsidian &amp; Liquid Gold Archive.</h2>
+          <p class="sec-sub" data-i18n="vault_sub">Eight original dark-gold artworks celebrating 67 culture, Ethereum, and the 2026 → 2027 flip. Click any frame to inspect.</p>
         </div>
       </div>
 
       <div class="marquee-wrap">
-        <div class="marquee-row marquee-left" id="marqueeTop"></div>
-        <div class="marquee-row marquee-right" id="marqueeBottom"></div>
+        <div class="marquee-row marquee-left" id="marqueeRow1"></div>
+        <div class="marquee-row marquee-right" id="marqueeRow2"></div>
       </div>
     </section>
 
-    <!-- CHAPTER 05: HOW TO BUY -->
-    <section class="buy" id="buy">
-      <div class="wrap">
-        <span class="chap">05</span>
-        <h2 class="sec-h" data-i18n="buy_h">How to buy $67</h2>
-
-        <div class="steps">
-          <div class="step">
-            <span class="step-n">1</span>
-            <h3 data-i18n="b1_h">Get a wallet</h3>
-            <p data-i18n="b1_p">Install an Ethereum wallet such as MetaMask or Rabby and fund it with ETH.</p>
-          </div>
-          <div class="step">
-            <span class="step-n">2</span>
-            <h3 data-i18n="b2_h">Copy the CA</h3>
-            <p data-i18n="b2_p">Always copy the contract address directly from this site. Never trust look-alikes.</p>
-          </div>
-          <div class="step">
-            <span class="step-n">3</span>
-            <h3 data-i18n="b3_h">Swap</h3>
-            <p><span data-i18n="b3_p1">Open the swap on </span><b data-dexname>Uniswap</b><span data-i18n="b3_p2">, paste the CA, and swap for $67.</span></p>
-          </div>
-          <div class="step">
-            <span class="step-n">4</span>
-            <h3 data-i18n="b4_h">Welcome 2027</h3>
-            <p data-i18n="b4_p">Join the community, throw the 6-7 gesture, and cross from 2026 into 2027 together.</p>
-          </div>
+    <!-- ACT V: HOW TO BUY (ETHEREUM ONLY) -->
+    <section id="buy" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow" data-i18n="buy_eye">ACT V · ETHEREUM MAINNET</span>
+          <h2 class="sec-title" data-i18n="buy_title">How to Join $67 on Ethereum.</h2>
         </div>
 
-        <div class="buy-cta">
-          <a class="btn btn-gold buy-link" href="#" target="_blank" rel="noopener"><span data-i18n="buy">Buy $67</span><span class="buy-dex" data-dex> · Uniswap</span></a>
-          <button class="btn btn-eth" id="copyCa2" type="button" data-i18n="copy_ca">Copy CA</button>
-          <a class="btn btn-eth chart-link" href="#" target="_blank" rel="noopener" data-i18n="view_chart">View Chart</a>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="st1_t">Get an Ethereum Wallet</h3>
+            <p data-i18n="st1_p">Install MetaMask or Rabby Wallet and fund it with ETH on Ethereum Mainnet.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="st2_t">Verify Official CA</h3>
+            <p data-i18n="st2_p">Copy the verified Ethereum contract address from this page once live (currently 0xcomingsoon).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="st3_t">Swap on Uniswap</h3>
+            <p data-i18n="st3_p">Connect to Uniswap on Ethereum Mainnet, paste the CA, and swap ETH for $67.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3 data-i18n="st4_t">Scream SIIIIX SEVEEENNN!</h3>
+            <p data-i18n="st4_p">Join the global community across X, Discord, YouTube, TikTok, Instagram, and GitHub.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER & OFFICIAL COMMUNITY LINKS -->
   <footer class="footer">
-    <div class="wrap foot-inner">
-      <div class="foot-brand">
-        <img src="assets/coin.png?v=4" alt="67 Coin" width="32" height="32" />
-        <span>The Official 67 Coin · $67 · 2026 → 2027</span>
+    <div class="container">
+      <div class="community-strip">
+        <span class="comm-label" data-i18n="comm_label">OFFICIAL 67 CHANNELS</span>
+        <div class="comm-links" id="commLinks"></div>
       </div>
-      <div class="foot-links">
-        <a class="x-link" href="#" target="_blank" rel="noopener">X</a>
-        <a class="tg-link" href="#" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://67coin.com/coin" target="_blank" rel="noopener" data-i18n="orig_site">Original site</a>
+      <div class="footer-bottom">
+        <p class="disclaimer" data-i18n="disclaimer">
+          $67 (The Official 67 Coin) is a community meme token with no intrinsic value or expectation of financial return. Nothing on this site is financial advice. Always verify the contract address before swapping.
+        </p>
+        <p class="copyright">© 2026–2027 The Official 67 Coin · #67to67Billion</p>
       </div>
-      <p class="disc" data-i18n="disc">$67 is a meme coin with no intrinsic value or expectation of financial return. Nothing here is financial advice. Crypto is volatile; do your own research.</p>
     </div>
   </footer>
 
-  <!-- STICKY MOBILE BAR -->
-  <div class="mobile-bar" role="region" aria-label="Quick actions">
-    <a class="btn btn-gold buy-link" href="#" target="_blank" rel="noopener"><span data-i18n="buy">Buy $67</span><span class="buy-dex" data-dex> · Uniswap</span></a>
-    <button class="btn btn-sapphire" id="copyCaMob" type="button" data-i18n="copy_ca">Copy CA</button>
+  <!-- MOBILE STICKY BAR -->
+  <div class="mobile-bar">
+    <a id="mobileBuyBtn" class="btn-gold" href="#buy" target="_blank" rel="noopener noreferrer" data-i18n="mob_buy">Buy $67</a>
+    <button id="mobileCopyBtn" class="btn-outline" type="button" data-i18n="mob_copy">Copy CA</button>
   </div>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
-    <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
-    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
-    <figure class="lb-fig">
-      <img id="lbImg" src="" alt="" />
-      <figcaption id="lbCap"></figcaption>
-    </figure>
-    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next">›</button>
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <button id="lbClose" class="lb-close" type="button" aria-label="Close">×</button>
+    <img id="lbImg" src="" alt="" />
+    <p id="lbCap" class="lb-cap"></p>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="config.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
