@@ -11,7 +11,7 @@
 
   var savedChain = null;
   try { savedChain = localStorage.getItem("67_chain_v3"); } catch (e) {}
-  var chain = (savedChain && CHAINS[savedChain]) ? savedChain : (CFG.defaultChain || "ETH");
+  var chain = "ETH";
 
   var savedLang = "en";
   try { savedLang = localStorage.getItem("67_lang_v3") || "en"; } catch (e) {}
@@ -47,7 +47,7 @@
       st2_h: "Word of the Year",
       st2_p: '"67" was named Word of the Year for 2025 by Dictionary.com and meme of the year by KnowYourMeme. It has been mentioned by world leaders and by top creators like MrBeast and iShowSpeed.',
       st3_h: "The original launch",
-      st3_p: "$67 originally launched on pump.fun on Solana on September 8, 2025. Mint and freeze authority were revoked, the creator holds 0%, and the community grew to tens of thousands of holders before expanding its multi-chain Ethereum chapter.",
+      st3_p: "$67 originally launched on pump.fun on Solana on September 8, 2025. Mint and freeze authority were revoked, the creator holds 0%, and the community grew to tens of thousands of holders before expanding to Ethereum.",
       src_wp: "Source: Official whitepaper ↗", src_oc: "Source: 67coin.com ↗",
       mm_h: "Why the internet can't stop saying it",
       mm1_h: "The 6 7 hand sign", mm1_p: "Two palms up, weighing back and forth. One motion, understood in every language — and now the signature countdown wave into 2027.",
@@ -58,7 +58,7 @@
       gal_h: "The 67 × 2027 Archive",
       gal_sub: "Original Ethereum Crystal Dawn & New Year 2027 artworks. Hover to pause, click any piece to inspect full screen.",
       buy_h: "How to buy $67",
-      b1_h: "Get a wallet", b1_p: "Install a wallet for your chosen chain (MetaMask, Rabby, or Phantom) and fund it.",
+      b1_h: "Get a wallet", b1_p: "Install an Ethereum wallet such as MetaMask or Rabby and fund it with ETH.",
       b2_h: "Copy the CA", b2_p: "Always copy the contract address directly from this site. Never trust look-alikes.",
       b3_h: "Swap", b3_p1: "Open the swap on ", b3_p2: ", paste the CA, and swap for $67.",
       b4_h: "Welcome 2027", b4_p: "Join the community, throw the 6-7 gesture, and cross from 2026 into 2027 together.",
@@ -94,7 +94,7 @@
       st2_h: "年度热词",
       st2_p: "“67”被 Dictionary.com 评为 2025 年度热词，并被 KnowYourMeme 评为年度热梗，曾被多国政要及 MrBeast、iShowSpeed 等顶级创作者提及。",
       st3_h: "最初的启航",
-      st3_p: "$67 最早于 2025 年 9 月 8 日在 Solana 的 pump.fun 公平发射，铸造与冻结权限均已放弃，创建者持有 0%，社区持币人数达数万，如今开启以太坊多链新章。",
+      st3_p: "$67 最早于 2025 年 9 月 8 日在 Solana 的 pump.fun 公平发射，铸造与冻结权限均已放弃，创建者持有 0%，社区持币人数达数万，如今拓展至以太坊。",
       src_wp: "来源：官方白皮书 ↗", src_oc: "来源：67coin.com ↗",
       mm_h: "为什么全网都在说 67",
       mm1_h: "6 7 标志手势", mm1_p: "双手掌心向上交替掂量，无需翻译即可读懂——也是迈向 2027 的跨年招牌手势。",
@@ -105,7 +105,7 @@
       gal_h: "67 × 2027 艺术典藏",
       gal_sub: "以太坊晨曦水晶 × 2027 新年原创系列。悬停可暂停，点击任意作品全屏欣赏。",
       buy_h: "如何购买 $67",
-      b1_h: "准备钱包", b1_p: "安装对应链的钱包（如 MetaMask、Rabby 或 Phantom）并充值。",
+      b1_h: "准备钱包", b1_p: "安装以太坊钱包（如 MetaMask 或 Rabby）并充值 ETH。",
       b2_h: "复制合约地址", b2_p: "请务必仅从本官网复制合约地址，切勿轻信仿盘。",
       b3_h: "兑换代币", b3_p1: "打开 ", b3_p2: " 兑换页面，粘贴合约地址并兑换 $67。",
       b4_h: "共迎 2027", b4_p: "加入社区，摆出 6-7 手势，一起从 2026 迈向 2027。",
@@ -116,16 +116,16 @@
   };
 
   var GALLERY = [
-    { src: "assets/gallery/01_newyear_coin.jpg?v=3", cls: "g-sq", en: "The Official 67 Gold Medallion · Ethereum Crystal Dawn", zh: "官方 67 金币徽章 · 以太坊晨曦水晶" },
-    { src: "assets/gallery/02_times_square_67.jpg?v=3", cls: "g-wide", en: "New Year's Eve 2026 → 2027 · Global 67 Fireworks", zh: "2026 → 2027 跨年之夜 · 全球 67 金色烟花" },
-    { src: "assets/gallery/03_split_flap_2627.jpg?v=3", cls: "g-wide", en: "6 → 7 Mechanical Split-Flap Year Flip", zh: "6 → 7 机械翻页跨年时钟" },
-    { src: "assets/gallery/04_hand_gesture_gold.jpg?v=3", cls: "g-wide", en: "The Iconic 6-7 Gesture · Champagne Gold Confetti", zh: "标志性 6-7 手势 · 香槟金彩纸" },
-    { src: "assets/banner.png?v=3", cls: "g-ban", en: "The Official 67 Coin · Global Collage Banner", zh: "官方 67 币 · 全球社区拼贴横幅" },
-    { src: "assets/gallery/05_ethereum_crystal.jpg?v=3", cls: "g-wide", en: "Ethereum Crystal Prisms × $67 Gold Medallion", zh: "以太坊水晶棱镜 × $67 金币" },
-    { src: "assets/gallery/06_champagne_toast.jpg?v=3", cls: "g-wide", en: "2027 Dawn Champagne Toast", zh: "2027 晨曦香槟举杯" },
-    { src: "assets/gallery/07_gold_collector_card.jpg?v=3", cls: "g-wide", en: "67 Collector Pass · 2026 · 2027", zh: "67 典藏金卡 · 2026 · 2027" },
-    { src: "assets/gallery/08_firework_skyline.jpg?v=3", cls: "g-wide", en: "Sapphire Sky & Gold Fireworks Over 2027 Skyline", zh: "蓝宝石夜空与 2027 城市金色烟花" },
-    { src: "assets/coin.png?v=3", cls: "g-sq", en: "The Official 67 Coin Emblem", zh: "官方 67 币徽标" }
+    { src: "assets/gallery/01_newyear_coin.jpg?v=4", cls: "g-sq", en: "The Official 67 Gold Medallion · Ethereum Crystal Dawn", zh: "官方 67 金币徽章 · 以太坊晨曦水晶" },
+    { src: "assets/gallery/02_times_square_67.jpg?v=4", cls: "g-wide", en: "New Year's Eve 2026 → 2027 · Global 67 Fireworks", zh: "2026 → 2027 跨年之夜 · 全球 67 金色烟花" },
+    { src: "assets/gallery/03_split_flap_2627.jpg?v=4", cls: "g-wide", en: "6 → 7 Mechanical Split-Flap Year Flip", zh: "6 → 7 机械翻页跨年时钟" },
+    { src: "assets/gallery/04_hand_gesture_gold.jpg?v=4", cls: "g-wide", en: "The Iconic 6-7 Gesture · Champagne Gold Confetti", zh: "标志性 6-7 手势 · 香槟金彩纸" },
+    { src: "assets/banner.png?v=4", cls: "g-ban", en: "The Official 67 Coin · Global Collage Banner", zh: "官方 67 币 · 全球社区拼贴横幅" },
+    { src: "assets/gallery/05_ethereum_crystal.jpg?v=4", cls: "g-wide", en: "Ethereum Crystal Prisms × $67 Gold Medallion", zh: "以太坊水晶棱镜 × $67 金币" },
+    { src: "assets/gallery/06_champagne_toast.jpg?v=4", cls: "g-wide", en: "2027 Dawn Champagne Toast", zh: "2027 晨曦香槟举杯" },
+    { src: "assets/gallery/07_gold_collector_card.jpg?v=4", cls: "g-wide", en: "67 Collector Pass · 2026 · 2027", zh: "67 典藏金卡 · 2026 · 2027" },
+    { src: "assets/gallery/08_firework_skyline.jpg?v=4", cls: "g-wide", en: "Sapphire Sky & Gold Fireworks Over 2027 Skyline", zh: "蓝宝石夜空与 2027 城市金色烟花" },
+    { src: "assets/coin.png?v=4", cls: "g-sq", en: "The Official 67 Coin Emblem", zh: "官方 67 币徽标" }
   ];
 
   function fill(tpl) { return (tpl || "#").replace("{ca}", encodeURIComponent(CA)); }
@@ -240,7 +240,7 @@
     if (!canvas || !card) return;
     var ctx = canvas.getContext("2d");
     var img = new Image();
-    img.src = "assets/coin.png?v=3";
+    img.src = "assets/coin.png?v=4";
     var N = 5;
     var seeds = [];
     for (var i = 0; i < N * N; i++) {
