@@ -15,7 +15,7 @@
     en: {
       nav_story: "Story", nav_meme: "The Meme", nav_gallery: "Gallery", nav_buy: "How to Buy",
       buy: "Buy $67", follow: "Follow on X", copy: "Copy", copy_ca: "Copy CA", view_chart: "View Chart",
-      eyebrow: "The global 67 phenomenon · Est. 2025", hero_small: "THE OFFICIAL",
+      eyebrow: "The global 67 phenomenon · Est. 2025", hero_small: "The Official", hero_coin: "Coin",
       hero_sub: "A meme, a gesture, and a signal that spread across countries, languages and age groups. Now it's on-chain.",
       price: "Price", mcap: "Market Cap", vol: "24h Volume", liq: "Liquidity", chart: "Chart",
       assemble_kicker: "Scroll to mint the coin",
@@ -42,7 +42,7 @@
     zh: {
       nav_story: "故事", nav_meme: "梗文化", nav_gallery: "图库", nav_buy: "如何购买",
       buy: "购买 $67", follow: "关注 X", copy: "复制", copy_ca: "复制合约", view_chart: "查看图表",
-      eyebrow: "全球 67 现象 · 始于 2025", hero_small: "官方",
+      eyebrow: "全球 67 现象 · 始于 2025", hero_small: "官方", hero_coin: "币",
       hero_sub: "一个跨越国家、语言和年龄层传播的梗、手势与暗号。现在，它上链了。",
       price: "价格", mcap: "市值", vol: "24小时交易量", liq: "流动性", chart: "图表",
       assemble_kicker: "滚动铸造金币",

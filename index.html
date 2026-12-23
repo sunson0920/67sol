@@ -9,14 +9,13 @@
 <meta property="og:image" content="assets/og.jpg" />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&family=Noto+Sans+SC:wght@500;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top"><img src="assets/logo.png" alt="67 coin logo" /><span>OFFICIAL <b>67</b> COIN</span></a>
+  <a class="brand" href="#top"><img src="assets/coin.png" alt="67 coin logo" /><span>OFFICIAL <b>67</b> COIN</span></a>
   <nav class="nav-links">
     <a href="#story" data-i18n="nav_story">Story</a>
     <a href="#meme" data-i18n="nav_meme">The Meme</a>
@@ -32,15 +31,21 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-rays" aria-hidden="true"></div>
-    <div class="confetti" id="confetti" aria-hidden="true"></div>
     <div class="hero-inner">
+      <div class="hero-art">
+        <div class="coin-stage">
+          <div class="coin-glow"></div>
+          <img class="coin" id="heroCoin" src="assets/coin.png" alt="The Official 67 Coin gold coin logo" />
+          <div class="coin-shadow"></div>
+        </div>
+      </div>
+
       <div class="hero-copy">
-        <div class="eyebrow-row"><span class="chain-badge" id="chainBadge"><span class="eth-diamond" aria-hidden="true"></span><span id="chainBadgeText">Ethereum · ETH</span></span><p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">The global 67 phenomenon · Est. 2025</span></p></div>
+        <div class="eyebrow-row"><span class="chain-badge" id="chainBadge"><span class="eth-diamond" aria-hidden="true"><svg viewBox="0 0 256 417" width="11" height="18"><path fill="#8A92B2" d="M127.9 0 125 9.5v275.7l2.9 2.9 127.9-75.6z"/><path fill="#62688F" d="M127.9 0 0 212.5l127.9 75.6V154.2z"/><path fill="#62688F" d="m127.9 312.2-1.6 2v98.6l1.6 4.7L256 236.6z"/><path fill="#8A92B2" d="M127.9 417.5V312.2L0 236.6z"/><path fill="#454A75" d="m127.9 288.1 127.9-75.6-127.9-58.3z"/><path fill="#8A92B2" d="M0 212.5 127.9 288.1V154.2z"/></svg></span><span id="chainBadgeText">Ethereum · ETH</span></span><p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">The global 67 phenomenon · Est. 2025</span></p></div>
         <h1 class="hero-title">
-          <span class="t-small" data-i18n="hero_small">THE OFFICIAL</span>
-          <span class="t-big"><span class="seesaw"><span>6</span><span>7</span></span> <span class="coinword">COIN</span></span>
+          <span class="t-main"><span data-i18n="hero_small">The Official</span> <span class="seesaw"><span>6</span><span>7</span></span> <span class="coinword" data-i18n="hero_coin">Coin</span>.</span>
         </h1>
+        <p class="hero-hash">#67to67Billion</p>
         <p class="hero-sub" data-i18n="hero_sub">A meme, a gesture, and a signal that spread across countries, languages and age groups. Now it's on-chain.</p>
         <div class="hero-cta">
           <a class="btn btn-gold buy-link" href="#" target="_blank" rel="noopener"><span data-i18n="buy">Buy $67</span><span class="buy-dex" data-dex> · Uniswap</span></a>
@@ -58,21 +63,10 @@
         </div>
       </div>
 
-      <div class="hero-art">
-        <div class="coin-stage">
-          <div class="coin-glow"></div>
-          <div class="eth-orbit" aria-hidden="true"><span class="eth-diamond d-a"></span><span class="eth-diamond d-b"></span><span class="eth-diamond d-c"></span></div>
-          <img class="coin" id="heroCoin" src="assets/logo.png" alt="The Official 67 Coin gold coin logo" />
-          <div class="coin-shadow"></div>
-        </div>
-        <div class="hands" aria-hidden="true">
-          <span class="hand h1">6</span><span class="hand h2">7</span>
-        </div>
-      </div>
     </div>
 
     <div class="banner-wrap">
-      <img class="banner" src="assets/banner.jpg" alt="The Official 67 Coin cinematic banner" />
+      <img class="banner" src="assets/banner.png" alt="The Official 67 Coin cinematic banner" />
     </div>
   </section>
 
@@ -90,7 +84,7 @@
     <div class="assemble-sticky">
       <p class="kicker" data-i18n="assemble_kicker">Scroll to mint the coin</p>
       <div class="tiles" id="tiles"></div>
-      <img class="assemble-logo" id="assembleLogo" src="assets/logo.png" alt="" aria-hidden="true" />
+      <img class="assemble-logo" id="assembleLogo" src="assets/coin.png" alt="" aria-hidden="true" />
       <h2 class="assemble-title" id="assembleTitle">6<span>7</span></h2>
     </div>
   </section>
@@ -149,7 +143,7 @@
         </div>
         <div class="meme-card interactive">
           <h3 data-i18n="m4_t">Tap the coin</h3>
-          <button class="tap-coin" id="tapCoin" type="button" aria-label="Tap the coin"><img src="assets/logo.png" alt="" /></button>
+          <button class="tap-coin" id="tapCoin" type="button" aria-label="Tap the coin"><img src="assets/coin.png" alt="" /></button>
           <p class="tap-count"><span id="tapCount">0</span> <span data-i18n="taps">taps</span> · <span id="tapMsg" data-i18n="tap_hint">Go on, say it: six seven!</span></p>
         </div>
       </div>
@@ -165,12 +159,12 @@
       </div>
     </div>
     <div class="marquee"><div class="marquee-track left">
-      <img src="assets/header.jpg" alt="67 community collage" /><img src="assets/banner.jpg" alt="67 banner" /><img src="assets/logo.png" alt="67 coin logo" />
-      <img src="assets/header.jpg" alt="" /><img src="assets/banner.jpg" alt="" /><img src="assets/logo.png" alt="" />
+      <img src="assets/header.jpg" alt="67 community collage" /><img src="assets/banner.png" alt="67 banner" /><img src="assets/coin.png" alt="67 coin logo" />
+      <img src="assets/header.jpg" alt="" /><img src="assets/banner.png" alt="" /><img src="assets/coin.png" alt="" />
     </div></div>
     <div class="marquee"><div class="marquee-track right">
-      <img src="assets/banner.jpg" alt="67 banner" /><img src="assets/logo.png" alt="67 coin logo" /><img src="assets/header.jpg" alt="67 community collage" />
-      <img src="assets/banner.jpg" alt="" /><img src="assets/logo.png" alt="" /><img src="assets/header.jpg" alt="" />
+      <img src="assets/banner.png" alt="67 banner" /><img src="assets/coin.png" alt="67 coin logo" /><img src="assets/header.jpg" alt="67 community collage" />
+      <img src="assets/banner.png" alt="" /><img src="assets/coin.png" alt="" /><img src="assets/header.jpg" alt="" />
     </div></div>
   </section>
 
@@ -198,7 +192,7 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <div class="footer-brand"><img src="assets/logo.png" alt="" /><span>The Official 67 Coin · $67</span></div>
+    <div class="footer-brand"><img src="assets/coin.png" alt="" /><span>The Official 67 Coin · $67</span></div>
     <div class="footer-links">
       <a class="x-link" href="#" target="_blank" rel="noopener">X</a>
       <a class="tg-link" href="#" target="_blank" rel="noopener">Telegram</a>
@@ -214,7 +208,7 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
