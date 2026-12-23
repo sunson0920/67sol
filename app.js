@@ -20,15 +20,8 @@
 
   // Official channels
   const commList = [
-    { label: "Website", handle: "67coin.com", url: CFG.websiteUrl },
     { label: "X", handle: "@67coineth", url: CFG.xUrl || "https://x.com/67coineth" },
     { label: "DexScreener", handle: "Ethereum", url: chartUrl },
-    { label: "Telegram", handle: "TheOfficial67Coin", url: CFG.telegramUrl },
-    { label: "YouTube", handle: "@67officialpage", url: CFG.youtubeUrl },
-    { label: "TikTok", handle: "@67officialpage", url: CFG.tiktokUrl },
-    { label: "Instagram", handle: "@67officialpage", url: CFG.instagramUrl },
-    { label: "Discord", handle: "67community", url: CFG.discordUrl },
-    { label: "GitHub", handle: "67community", url: CFG.githubUrl },
   ].filter(x => x.url);
   const commWrap = document.getElementById("commLinks");
   if (commWrap) {
