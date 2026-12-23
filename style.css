@@ -290,7 +290,7 @@ section[id],footer[id]{scroll-margin-top:clamp(72px,6vw,96px)}
 .xvid-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0d0c0a,#070706);transition:transform .35s,border-color .35s,box-shadow .35s}
 .xvid-card:hover{transform:translateY(-6px);border-color:rgba(227,185,79,.6);box-shadow:0 30px 60px -30px rgba(227,185,79,.35)}
 .xvid-media{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#000;cursor:pointer}
-.xvid-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.xvid-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:radial-gradient(120% 90% at 50% 40%,#16130d 0%,#050505 75%)}
 .xvid-media::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 -80px 80px -60px rgba(0,0,0,.7)}
 .xvid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(54px,4.2vw,72px);height:clamp(54px,4.2vw,72px);border-radius:50%;display:grid;place-items:center;color:#120d02;background:linear-gradient(180deg,#ffe8a3,#e0b445 55%,#b8862a);box-shadow:0 0 0 6px rgba(227,185,79,.18),0 10px 30px rgba(0,0,0,.5);transition:opacity .3s,transform .3s;pointer-events:none}
 .xvid-play svg{margin-left:3px}
