@@ -4,7 +4,7 @@ window.SITE_CONFIG = {
   ticker: "67",
   ca: "0xcomingsoon",
   defaultChain: "ETH",
-  xUrl: "https://x.com/67officialpage",
+  xUrl: "https://x.com/67coineth",
   telegramUrl: "https://t.me/TheOfficial67Coin",
   websiteUrl: "https://67coin.com",
   youtubeUrl: "https://www.youtube.com/@67officialpage",

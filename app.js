@@ -10,16 +10,19 @@
     const el = document.getElementById(id);
     if (el) el.href = buyUrl;
   });
+  const caLive = !!ca && ca !== "0xcomingsoon";
+  const chartUrl = caLive ? fmtUrl(chain.chart) : "https://dexscreener.com/ethereum";
   const chartBtn = document.getElementById("heroChartBtn");
-  if (chartBtn) chartBtn.href = fmtUrl(chain.chart);
+  if (chartBtn) chartBtn.href = chartUrl;
   const scanBtn = document.getElementById("heroScanBtn");
   if (scanBtn) scanBtn.href = fmtUrl(chain.explorer);
   document.querySelectorAll("#caValue, .ca-dup").forEach(el => { el.textContent = ca; });
 
-  // Official channels (verified from DexScreener)
+  // Official channels
   const commList = [
     { label: "Website", handle: "67coin.com", url: CFG.websiteUrl },
-    { label: "X", handle: "@67officialpage", url: CFG.xUrl },
+    { label: "X", handle: "@67coineth", url: CFG.xUrl || "https://x.com/67coineth" },
+    { label: "DexScreener", handle: "Ethereum", url: chartUrl },
     { label: "Telegram", handle: "TheOfficial67Coin", url: CFG.telegramUrl },
     { label: "YouTube", handle: "@67officialpage", url: CFG.youtubeUrl },
     { label: "TikTok", handle: "@67officialpage", url: CFG.tiktokUrl },
@@ -109,49 +112,93 @@
   if (mobCopy) mobCopy.addEventListener("click", () => copyCa(mobCopy));
   document.querySelectorAll(".copy-dup").forEach(b => b.addEventListener("click", () => copyCa(b)));
 
-  // Gallery — original dark-gold artworks only (no logo, no banner)
-  const artworks = [
-    { src: "assets/gallery/01_midnight_drop.jpg?v=6", en: "01 · Midnight 67 / 2027 Drop", zh: "01 · 午夜 67 / 2027 跨年盛典" },
-    { src: "assets/gallery/02_liquid_gold_67.jpg?v=6", en: "02 · Liquid Gold 6 & 7", zh: "02 · 液态流金 6 与 7" },
-    { src: "assets/gallery/03_alternating_palms.jpg?v=6", en: "03 · The Alternating Palms", zh: "03 · 经典交替手势" },
-    { src: "assets/gallery/04_obsidian_splitflap.jpg?v=6", en: "04 · Obsidian 2026 → 2027 Flip", zh: "04 · 黑曜石翻页 2026 → 2027" },
-    { src: "assets/gallery/05_ethereum_prism_vault.jpg?v=6", en: "05 · Ethereum Prism Vault", zh: "05 · 以太坊棱镜金库" },
-    { src: "assets/gallery/06_streetball_aura.jpg?v=6", en: "06 · 6'7\" Court Aura", zh: "06 · 6尺7寸球场光环" },
-    { src: "assets/gallery/07_champagne_embers.jpg?v=6", en: "07 · Midnight Champagne Toast", zh: "07 · 午夜香槟星火" },
-    { src: "assets/gallery/08_gold_soundwaves.jpg?v=6", en: "08 · The Beat Drop Ripples", zh: "08 · 节拍声波涟漪" },
+  // Real Video Archive — real clips from the @67officialpage feed on X
+  const XV = "assets/xvideos/";
+  const xvids = [
+    { id: "2135505980314300613", src: XV + "x01_2135505980314300613.mp4", poster: XV + "x01_2135505980314300613_poster.jpg", date: "Dec 22, 2026", cap: "Looks good @HTX_Global run it. 🫴 🫴 20267 is going to be a good year. #67park 🥚" },
+    { id: "2135533834204762242", src: XV + "x02_2135533834204762242.mp4", poster: XV + "x02_2135533834204762242_poster.jpg", date: "Dec 23, 2026", cap: "Good morning, six seven from Minju. The cutest way to start the day 🫴 🫴" },
+    { id: "2132164704919486630", src: XV + "x03_2132164704919486630.mp4", poster: XV + "x03_2132164704919486630_poster.jpg", date: "Dec 13, 2026", cap: "Stage lights, perfect hands, zero hesitation. Minju knows the move 💜🤏" },
+    { id: "2125257234905206995", src: XV + "x04_2125257234905206995.mp4", poster: XV + "x04_2125257234905206995_poster.jpg", date: "Nov 24, 2026", cap: "asa with the 67 hands mid-stage. perfect form" },
+    { id: "2126737732810702952", src: XV + "x05_2126737732810702952.mp4", poster: XV + "x05_2126737732810702952_poster.jpg", date: "Nov 28, 2026", cap: "jersey says 67 and the commentator took it personally" },
+    { id: "2135140063067689467", src: XV + "x06_2135140063067689467.mp4", poster: XV + "x06_2135140063067689467_poster.jpg", date: "Dec 21, 2026", cap: "TK yelling SIX SEVEN while Nur leans on her shoulder. Pure joy, pure 67 🫴 🫴" },
+    { id: "2135443009668079944", src: XV + "x07_2135443009668079944.mp4", poster: XV + "x07_2135443009668079944_poster.jpg", date: "Dec 22, 2026", cap: "Wesley doing the six seven with those tiny paws by the Christmas tree. Too cute 🫴 🫴" },
+    { id: "2132643702871040457", src: XV + "x08_2132643702871040457.mp4", poster: XV + "x08_2132643702871040457_poster.jpg", date: "Dec 15, 2026", cap: "Big kids teaching the little ones the move. Fourth, Gem and their mini-mes keep 67 in the family 💙🤏" },
   ];
-  const row1 = artworks.slice(0, 4), row2 = artworks.slice(4, 8);
-  function buildRow(el, items) {
-    if (!el) return;
-    // repeat items so each half is wider than ultrawide screens, then double for seamless loop
-    let half = [];
-    while (half.length < 8) half = half.concat(items);
-    const loop = half.concat(half);
-    el.innerHTML = loop.map(a =>
-      '<div class="gal-item" data-idx="' + artworks.indexOf(a) + '">' +
-        '<img src="' + a.src + '" alt="' + a.en.replace(/"/g, "&quot;") + '" loading="lazy" />' +
-        '<div class="gal-cap">' + (lang === "zh" ? a.zh : a.en) + '</div>' +
-      '</div>'
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const xPost = (id) => "https://x.com/67officialpage/status/" + id;
+  const grid = document.getElementById("xvidGrid");
+  if (grid) {
+    grid.innerHTML = xvids.map((v, i) =>
+      '<article class="xvid-card" data-idx="' + i + '">' +
+        '<button class="xvid-media" type="button" data-idx="' + i + '" aria-label="Play video: ' + esc(v.cap) + '">' +
+          '<video src="' + v.src + '" poster="' + v.poster + '" muted loop playsinline preload="none" data-idx="' + i + '"></video>' +
+          '<span class="xvid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
+          '<span class="xvid-num">' + String(i + 1).padStart(2, "0") + '</span>' +
+        '</button>' +
+        '<div class="xvid-info">' +
+          '<p class="xvid-cap">' + esc(v.cap) + '</p>' +
+          '<div class="xvid-meta"><span>' + v.date + '</span><a class="xvid-x" href="' + xPost(v.id) + '" target="_blank" rel="noopener noreferrer">View on X ↗</a></div>' +
+        '</div>' +
+      '</article>'
     ).join("");
   }
 
-  // Lightbox
+  // muted preview: hover on desktop, visible cards on touch devices
+  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const cardVideos = grid ? Array.from(grid.querySelectorAll("video")) : [];
+  const safePlay = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  if (grid && finePointer) {
+    grid.querySelectorAll(".xvid-card").forEach(card => {
+      const v = card.querySelector("video");
+      card.addEventListener("mouseenter", () => { if (!reduceMotion) safePlay(v); });
+      card.addEventListener("mouseleave", () => { v.pause(); });
+    });
+  } else if (grid && "IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) safePlay(en.target); else en.target.pause(); });
+    }, { threshold: 0.45 });
+    cardVideos.forEach(v => io.observe(v));
+  }
+
+  // Video lightbox (sound on)
   const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lbImg");
+  const lbVideo = document.getElementById("lbVideo");
   const lbCap = document.getElementById("lbCap");
-  document.addEventListener("click", (e) => {
-    const item = e.target.closest && e.target.closest(".gal-item");
-    if (item && lb && lbImg && lbCap) {
-      const a = artworks[Number(item.dataset.idx) || 0];
-      lbImg.src = a.src; lbImg.alt = a.en;
-      lbCap.textContent = lang === "zh" ? a.zh : a.en;
-      lb.hidden = false;
-    }
+  const lbX = document.getElementById("lbX");
+  let lbOpener = null;
+  function openLb(i, opener) {
+    const v = xvids[i];
+    if (!v || !lb || !lbVideo) return;
+    cardVideos.forEach(cv => cv.pause());
+    lbVideo.poster = v.poster;
+    lbVideo.src = v.src;
+    lbVideo.muted = false;
+    lbVideo.currentTime = 0;
+    lbCap.textContent = v.cap;
+    lbX.href = xPost(v.id);
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    lbOpener = opener || null;
+    safePlay(lbVideo);
+  }
+  const closeLb = () => {
+    if (!lb || lb.hidden) return;
+    lbVideo.pause();
+    lbVideo.removeAttribute("src");
+    lbVideo.load();
+    lb.hidden = true;
+    document.body.classList.remove("lb-open");
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+  };
+  if (grid) grid.addEventListener("click", (e) => {
+    if (e.target.closest(".xvid-x")) return;
+    const card = e.target.closest(".xvid-card");
+    if (card) openLb(Number(card.dataset.idx) || 0, card.querySelector(".xvid-media"));
   });
-  const closeLb = () => { if (lb) lb.hidden = true; };
   const lbClose = document.getElementById("lbClose");
   if (lbClose) lbClose.addEventListener("click", closeLb);
-  if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+  if (lb) lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 
   // 2026 <-> 2027 flip
@@ -229,7 +276,7 @@
   // EN / 中文
   const I18N = {
     zh: {
-      nav_story: "叙事", nav_flip: "2026 → 2027", nav_vault: "艺术馆", nav_buy: "购买指南", nav_channels: "官方频道", nav_cta: "购买 $67",
+      nav_story: "叙事", nav_flip: "2026 → 2027", nav_vault: "视频馆", nav_buy: "购买指南", nav_channels: "官方频道", nav_cta: "购买 $67",
       hero_kicker: "一个梗，一个词，一枚币。",
       hero_title_1: "官方", hero_title_2: "币.",
       hero_manifesto: "从校园少年到电竞战队再到职业运动员，遍布球衣、直播、贴纸与城市墙面。此刻 <strong>6 = 2026</strong> 翻入 <strong>7 = 2027</strong>，登陆以太坊。",
@@ -248,8 +295,8 @@
       flip_eye: "6 = 2026 · 7 = 2027", flip_title: "午夜<br />年份翻转。",
       flip_sub: "点击黑曜石机械翻页钟，将 2026 翻入 2027 并点燃漫天流金烟花。",
       cd_d: "天", cd_h: "时", cd_m: "分", cd_s: "秒", cd_label: "距离 2027 · UTC",
-      vault_eye: "67 艺术金库", vault_title: "黑曜石与<br />流金典藏。",
-      vault_sub: "八幅专为 67 文化、以太坊与 2026→2027 跨年打造的原创暗黑流金作品，点击放大欣赏。",
+      vault_eye: "真实视频档案 · @67OFFICIALPAGE", vault_title: "来自<br /><span class=\"gold-text\">@67officialpage</span> 的现场。",
+      vault_sub: "来自 X 官方 67 动态的真实视频，点击任意片段即可开声观看。", vault_more: "在 @67officialpage 查看更多视频 ↗",
       buy_eye: "以太坊主网", buy_title: "如何在以太坊<br />加入 $67。",
       st1_t: "准备以太坊钱包", st1_p: "安装 MetaMask 或 Rabby 钱包，并在以太坊主网存入 ETH。",
       st2_t: "核对官方合约地址", st2_p: "上线后从本页面复制验证后的以太坊 CA（当前为 0xcomingsoon）。",
@@ -272,8 +319,6 @@
     document.documentElement.lang = lang === "zh" ? "zh" : "en";
     if (langBtn) langBtn.textContent = lang === "zh" ? "EN" : "中文";
     updateFlipCopy();
-    buildRow(document.getElementById("marqueeRow1"), row1);
-    buildRow(document.getElementById("marqueeRow2"), row2);
   }
   if (langBtn) langBtn.addEventListener("click", () => applyLang(lang === "en" ? "zh" : "en"));
   applyLang("en");

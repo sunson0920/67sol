@@ -11,11 +11,11 @@
   <meta property="og:image" content="https://67sol.vercel.app/assets/banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://67sol.vercel.app/assets/banner.png" />
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=6" />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -25,7 +25,7 @@
   <header class="topbar" id="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="#top">
-        <img src="assets/logo.png?v=6" alt="The Official 67 Coin" class="brand-logo" />
+        <img src="assets/logo.png?v=7" alt="The Official 67 Coin" class="brand-logo" />
         <span class="brand-name">The Official <b>67</b> Coin</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -85,8 +85,8 @@
           <div class="stage-orbit orbit-c" aria-hidden="true"></div>
           <div class="coin-tilt" id="coinTilt">
             <div class="coin-disc">
-              <video class="hero-coin-vid" autoplay loop muted playsinline preload="auto" poster="assets/video/hero_coin_poster.jpg?v=6">
-                <source src="assets/video/hero_coin_black.mp4?v=6" type="video/mp4" />
+              <video class="hero-coin-vid" autoplay loop muted playsinline preload="auto" poster="assets/video/hero_coin_poster.jpg?v=7">
+                <source src="assets/video/hero_coin_black.mp4?v=7" type="video/mp4" />
               </video>
             </div>
           </div>
@@ -196,8 +196,8 @@
 
     <!-- ============ 2026 → 2027 FLIP STAGE ============ -->
     <section id="yearflip" class="flip">
-      <video class="flip-bg" autoplay loop muted playsinline preload="metadata" poster="assets/video/newyear_obsidian_poster.jpg?v=6">
-        <source src="assets/video/newyear_obsidian.mp4?v=6" type="video/mp4" />
+      <video class="flip-bg" autoplay loop muted playsinline preload="metadata" poster="assets/video/newyear_obsidian_poster.jpg?v=7">
+        <source src="assets/video/newyear_obsidian.mp4?v=7" type="video/mp4" />
       </video>
       <div class="flip-scrim"></div>
       <div class="wrap flip-in">
@@ -235,14 +235,16 @@
     <section id="vault" class="vault">
       <div class="wrap vault-head">
         <div>
-          <span class="eyebrow" data-i18n="vault_eye">THE 67 ARCHIVE</span>
-          <h2 class="sec-title" data-i18n="vault_title">Obsidian &amp; Liquid<br />Gold Archive.</h2>
+          <span class="eyebrow" data-i18n="vault_eye">REAL VIDEO ARCHIVE · @67OFFICIALPAGE</span>
+          <h2 class="sec-title" data-i18n="vault_title">Live From<br /><span class="gold-text">@67officialpage.</span></h2>
         </div>
-        <p class="sec-sub" data-i18n="vault_sub">Eight original dark-gold artworks celebrating 67 culture, Ethereum, and the 2026 → 2027 flip. Click any frame to inspect.</p>
+        <p class="sec-sub" data-i18n="vault_sub">Real videos straight from the official 67 feed on X. Tap any clip to watch it with sound.</p>
       </div>
-      <div class="marquee-wrap">
-        <div class="marquee-row marquee-left" id="marqueeRow1"></div>
-        <div class="marquee-row marquee-right" id="marqueeRow2"></div>
+      <div class="wrap">
+        <div class="xvid-grid" id="xvidGrid"></div>
+        <div class="xvid-foot">
+          <a class="btn-line" href="https://x.com/67officialpage" target="_blank" rel="noopener noreferrer" data-i18n="vault_more">More videos on @67officialpage ↗</a>
+        </div>
       </div>
     </section>
 
@@ -293,7 +295,7 @@
           <span class="eyebrow" data-i18n="comm_label">OFFICIAL 67 CHANNELS</span>
           <h2 class="sec-title" data-i18n="comm_title">Join the<br />Movement.</h2>
         </div>
-        <img src="assets/logo.png?v=6" alt="The Official 67 Coin" class="footer-logo" />
+        <img src="assets/logo.png?v=7" alt="The Official 67 Coin" class="footer-logo" />
       </div>
       <div class="channels" id="commLinks"></div>
       <div class="footer-bottom">
@@ -310,13 +312,18 @@
     <a id="mobileBuyBtn" class="btn-gold" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mob_buy">Buy $67</a>
   </div>
 
-  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Video player">
     <button id="lbClose" class="lb-close" type="button" aria-label="Close">×</button>
-    <img id="lbImg" src="" alt="" />
-    <p id="lbCap" class="lb-cap"></p>
+    <div class="lb-stage">
+      <video id="lbVideo" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="lb-meta">
+      <p id="lbCap" class="lb-cap"></p>
+      <a id="lbX" class="btn-line lb-x" href="#" target="_blank" rel="noopener noreferrer">Open post on X ↗</a>
+    </div>
   </div>
 
-  <script src="config.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="config.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
