@@ -103,7 +103,7 @@ function init() {
   face.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const back = face.clone();
   back.wrapS = THREE.RepeatWrapping;
-  back.repeat.x = -1; back.offset.x = 1; // keep the back face readable, not mirrored
+  // fB already rotates PI around Y so looking straight at the back face reads upright "67"
   back.colorSpace = THREE.SRGBColorSpace;
   back.needsUpdate = true;
 
